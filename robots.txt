@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ooowls.com/sitemap.xml
+Sitemap: https://www.ooowls.com/sitemap.xml
