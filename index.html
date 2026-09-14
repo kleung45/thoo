@@ -4,6 +4,7 @@
 <meta name="google-site-verification" content="gg61nriopeNe55rdJL4Mj0WX5fkvXy8MZABPHKUCvzQ"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link rel="stylesheet" href="/assets/tailwind.css"/>
+<noscript><style>#video-loader{display:none !important}</style></noscript>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
     <style>
@@ -36,6 +37,20 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.8s ease-out;
+        }
+        /* JS clears this overlay on the video's 'ended' event. This animation
+           is the safety net that needs no JavaScript at all: if the video
+           stalls, errors, or scripts never run, the intro still gets out of
+           the way after 7 seconds instead of leaving a blank page. */
+        #video-loader {
+            animation: intro-failsafe 0.8s ease-out 7s forwards;
+        }
+        @keyframes intro-failsafe {
+            to { opacity: 0; pointer-events: none; visibility: hidden; }
+        }
+        /* the intro must never trap a visitor: skip it for reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            #video-loader { display: none; }
         }
         #page-transition {
             position: fixed;
@@ -74,7 +89,7 @@
 </head>
 <body class="font-display text-black antialiased">
 <div id="video-loader">
-    <video autoplay muted playsinline>
+    <video autoplay muted playsinline preload="auto">
         <source src="load.mp4" type="video/mp4">
     </video>
 </div>
@@ -122,9 +137,31 @@
 <script>
     const videoLoader = document.getElementById('video-loader');
     const loaderVideo = videoLoader.querySelector('video');
-    loaderVideo.addEventListener('ended', () => {
+    // The overlay covered the whole page and only cleared on the video's
+    // 'ended' event, so a stalled download or a JS failure left a blank site.
+    // Now every path leads out of it.
+    let introDismissed = false;
+    const dismissIntro = () => {
+        if (introDismissed) return;
+        introDismissed = true;
         videoLoader.classList.add('hidden');
-    });
+    };
+    loaderVideo.addEventListener('ended', dismissIntro);
+    loaderVideo.addEventListener('error', dismissIntro);
+    loaderVideo.addEventListener('stalled', dismissIntro);
+    // hard cap: the intro is branding, not a gate
+    setTimeout(dismissIntro, 8000);
+    // honour reduced-motion, and don't burn 4.7 MB on a metered connection
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            || conn.saveData
+            || /^(slow-)?2g$/.test(conn.effectiveType || '')) {
+        dismissIntro();
+        loaderVideo.removeAttribute('src');
+        loaderVideo.load();
+    } else {
+        loaderVideo.play().catch(dismissIntro);
+    }
     const menuToggle = document.getElementById('menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
     const closeNav = document.getElementById('close-nav');
