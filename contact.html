@@ -97,24 +97,31 @@
 </div>
 </div>
 <!-- Story Form Column -->
-<div class="md:col-span-8 flex flex-col gap-12">
-<div class="group relative">
-<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2">My name is...</label>
-<input class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Full name" type="text"/>
+<form id="contact-form" class="md:col-span-8 flex flex-col gap-12" action="https://formsubmit.co/keith@ooowls.com" method="POST">
+<input type="hidden" name="_subject" value="New inquiry from ooowls.com"/>
+<input type="hidden" name="_captcha" value="false"/>
+<input type="hidden" name="_next" value="https://www.ooowls.com/contact.html?sent=1"/>
+<input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off"/>
+<div id="sent-banner" class="hidden w-full border border-green-600/40 bg-green-50 dark:bg-green-900/20 dark:border-green-500/30 text-green-800 dark:text-green-300 px-6 py-4 text-sm tracking-wide">
+Thank you &mdash; your letter has been sent. We will reach you at the email you provided.
 </div>
 <div class="group relative">
-<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2">I am writing to...</label>
-<input class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Your message or purpose" type="text"/>
+<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2" for="cf-name">My name is...</label>
+<input id="cf-name" name="name" required class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Full name" type="text"/>
 </div>
 <div class="group relative">
-<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2">Reach me at...</label>
-<input class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Email address" type="email"/>
+<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2" for="cf-message">I am writing to...</label>
+<textarea id="cf-message" name="message" rows="3" required class="w-full resize-y bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Your message or purpose"></textarea>
 </div>
+<div class="group relative">
+<label class="text-primary/60 dark:text-slate-400 text-lg italic block mb-2" for="cf-email">Reach me at...</label>
+<input id="cf-email" name="email" required class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-2xl py-2 px-0 transition-colors dark:text-slate-100 dark:border-slate-700 dark:focus:border-slate-400" placeholder="Email address" type="email"/>
 </div>
+</form>
 </div>
 <!-- Submit Button Section -->
 <div class="w-full flex justify-end mt-20 mb-20">
-<button class="group flex items-center gap-4 border border-primary dark:border-slate-100 px-8 py-4 hover:bg-primary hover:text-white dark:hover:bg-slate-100 dark:hover:text-primary transition-all duration-300">
+<button type="submit" form="contact-form" class="group flex items-center gap-4 border border-primary dark:border-slate-100 px-8 py-4 hover:bg-primary hover:text-white dark:hover:bg-slate-100 dark:hover:text-primary transition-all duration-300 cursor-pointer">
 <span class="text-lg tracking-widest uppercase font-medium">Send the Letter</span>
 <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
@@ -156,6 +163,14 @@
             }
         });
     });
+    // Show confirmation banner after FormSubmit redirect (?sent=1)
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+        var banner = document.getElementById('sent-banner');
+        if (banner) banner.classList.remove('hidden');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', '/contact.html');
+        }
+    }
 </script>
 
 </body></html>
