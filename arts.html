@@ -158,7 +158,7 @@
 <a href="nanao.html" class="flex items-center gap-3 text-black/40 hover:text-black transition-colors group" style="">
 <span class="text-[10px] uppercase tracking-widest font-bold" style="">Next Project</span>
 <span class="material-symbols-outlined !text-lg transition-transform group-hover:translate-x-1" style="">east</span>
-</button>
+</a>
 </div>
 </div>
 </main>
@@ -223,6 +223,93 @@ function updateThumbnails() {
 }
 </script>
 
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var T = {"Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Shenzhen, China": "中國深圳", "Yantian Port Galleria": "鹽田港藝廊", "A Gateway to Maritime Heritage": "通往海事遺產的門戶", "The Yantian Port Gallery is more than just an exhibition space; it is a narrative journey. Designed as the new cultural landmark for the Yantian Port Group in China, this project aims to bridge the gap between the massive, fast-paced industrial operations of the port and the public's understanding of them.": "鹽田港展廊不止是一個展覽空間，更是一段敘事旅程。項目為中國鹽田港集團而設計，成為新的文化地標，旨在拉近港口龐大而高速的工業運作，與公眾理解之間的距離。", "\"Create an immersive educational experience that transforms visitors from passive observers into engaged participants. The gallery tells two interconnected stories: History and the Operation\"": "「締造沉浸式的教育體驗，讓訪客由被動的旁觀者，轉化為投入的參與者。展廊訴說兩個互相交織的故事：歷史，與運作。」"};
+  var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
+  var KEY = "thoo-lang";
+  var root = document.documentElement;
+  var btn = document.getElementById("thoo-lang");
+  if (!btn || !document.body) return;
+
+  function translate(s) {
+    if (Object.prototype.hasOwnProperty.call(T, s)) return T[s];
+    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(s)) return s.replace(RX[i][0], RX[i][1]);
+    return null;
+  }
+
+  var SKIP = ".thoo-lang,.thoo-wa,.material-symbols-outlined,script,style,noscript,svg";
+  var pairs = [], attrs = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
+  while ((n = walker.nextNode())) {
+    var pel = n.parentElement;
+    if (!pel || pel.closest(SKIP)) continue;
+    var raw = n.nodeValue || "";
+    var norm = raw.replace(/\s+/g, " ").trim();
+    if (!norm) continue;
+    var zh = translate(norm);
+    if (zh == null) continue;
+    pairs.push({ node: n, raw: raw, zh: zh });
+  }
+  var attrNames = ["placeholder", "title", "aria-label"];
+  Array.prototype.forEach.call(document.querySelectorAll("[placeholder],[title],[aria-label]"), function (el) {
+    if (el.closest(SKIP)) return;
+    attrNames.forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (v === null) return;
+      var zh = translate(v.trim());
+      if (zh != null) attrs.push({ el: el, attr: a, raw: v, zh: zh });
+    });
+  });
+
+  var titleRaw = document.title;
+  var titleZh = translate(titleRaw.replace(/\s+/g, " ").trim()) || titleRaw;
+  var meta = document.querySelector('meta[name="description"]');
+  var metaRaw = meta ? meta.getAttribute("content") : null;
+  var metaZh = metaRaw ? (translate(metaRaw.replace(/\s+/g, " ").trim()) || metaRaw) : null;
+
+  function apply(lang) {
+    var zh = lang === "zh-Hant";
+    pairs.forEach(function (p) {
+      if (zh) {
+        var pre = p.raw.match(/^\s*/)[0], post = p.raw.match(/\s*$/)[0];
+        p.node.nodeValue = pre + p.zh + post;
+      } else {
+        p.node.nodeValue = p.raw;
+      }
+    });
+    attrs.forEach(function (a) { a.el.setAttribute(a.attr, zh ? a.zh : a.raw); });
+    if (document.title !== undefined) document.title = zh ? titleZh : titleRaw;
+    if (meta && metaZh) meta.setAttribute("content", zh ? metaZh : metaRaw);
+    root.lang = zh ? "zh-Hant" : "en";
+    btn.textContent = zh ? "EN" : "繁";
+    btn.setAttribute("aria-label", zh ? "Switch to English" : "切換至繁體中文");
+    btn.title = zh ? "Switch to English" : "切換至繁體中文";
+    try { localStorage.setItem(KEY, zh ? "zh" : "en"); } catch (e) {}
+  }
+
+  btn.addEventListener("click", function () {
+    apply(root.lang === "zh-Hant" ? "en" : "zh-Hant");
+  });
+
+  var saved = "en";
+  try { saved = localStorage.getItem(KEY) || "en"; } catch (e) {}
+  if (saved === "zh") apply("zh-Hant");
+})();
+</script>
 <!-- WhatsApp chat button (self-contained; number is in the href) -->
 <style>
 .thoo-wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;height:54px;padding:0 15px;border-radius:9999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.12);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,box-shadow .25s ease}

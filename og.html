@@ -186,6 +186,93 @@
     }
 </script>
 
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var T = {"Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Beijing, China": "中國北京", "Ocean Ground Flagship Store Design": "Ocean Ground 旗艦店設計", "Ocean Ground: The Multi-Sensory Brewery": "Ocean Ground：多感官沖煮工坊", "\"Architecture is the learned game, correct and magnificent, of forms assembled in the light.\"": "「建築，是在光線下將形體巧妙、正確而壯麗地組合起來的遊戲。」", "Ocean Ground redefines the urban coffee shop in Beijing by shifting the focus from a mere transactional service to an immersive educational experience. Located in the heart of the city, the design facilitates a transparent journey where the customer witnesses the entire lifecycle of the bean. From the moment they enter, guests are greeted by the sight of beans roasting in-house and the inviting aroma that follows. The space is anchored by a \"Discovery Bar,\" a tactile laboratory where curious minds can engage with brew masters, explore different origins, and refine their palates. Architecturally, the project uses raw textures and acoustic zoning to isolate the \"Rhythms of Roasting\"—the crackle of the roaster, the hiss of the espresso machine, and the murmur of discovery—creating a sanctuary that sounds and feels like the beating heart of coffee culture.": "Ocean Ground 重新定義北京的都市咖啡店，把焦點由單純的交易服務，轉向沉浸式的教育體驗。設計選址市中心，讓顧客見證咖啡豆的整個生命週期，過程透明。由進門一刻起，客人先看到店內烘焙的咖啡豆，繼而聞到隨之而來的香氣。空間以『探索吧』為錨點——一個觸感實驗室，讓好奇的人與沖煮師交流、探索不同產地、磨練味覺。建築上，項目以原始質感與聲學分區，隔離出『烘焙的節奏』——烘焙機的噼啪、濃縮咖啡機的嘶嘶、與探索時的低語——營造一處在聲音與感覺上都宛如咖啡文化心跳的淨土。"};
+  var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
+  var KEY = "thoo-lang";
+  var root = document.documentElement;
+  var btn = document.getElementById("thoo-lang");
+  if (!btn || !document.body) return;
+
+  function translate(s) {
+    if (Object.prototype.hasOwnProperty.call(T, s)) return T[s];
+    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(s)) return s.replace(RX[i][0], RX[i][1]);
+    return null;
+  }
+
+  var SKIP = ".thoo-lang,.thoo-wa,.material-symbols-outlined,script,style,noscript,svg";
+  var pairs = [], attrs = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
+  while ((n = walker.nextNode())) {
+    var pel = n.parentElement;
+    if (!pel || pel.closest(SKIP)) continue;
+    var raw = n.nodeValue || "";
+    var norm = raw.replace(/\s+/g, " ").trim();
+    if (!norm) continue;
+    var zh = translate(norm);
+    if (zh == null) continue;
+    pairs.push({ node: n, raw: raw, zh: zh });
+  }
+  var attrNames = ["placeholder", "title", "aria-label"];
+  Array.prototype.forEach.call(document.querySelectorAll("[placeholder],[title],[aria-label]"), function (el) {
+    if (el.closest(SKIP)) return;
+    attrNames.forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (v === null) return;
+      var zh = translate(v.trim());
+      if (zh != null) attrs.push({ el: el, attr: a, raw: v, zh: zh });
+    });
+  });
+
+  var titleRaw = document.title;
+  var titleZh = translate(titleRaw.replace(/\s+/g, " ").trim()) || titleRaw;
+  var meta = document.querySelector('meta[name="description"]');
+  var metaRaw = meta ? meta.getAttribute("content") : null;
+  var metaZh = metaRaw ? (translate(metaRaw.replace(/\s+/g, " ").trim()) || metaRaw) : null;
+
+  function apply(lang) {
+    var zh = lang === "zh-Hant";
+    pairs.forEach(function (p) {
+      if (zh) {
+        var pre = p.raw.match(/^\s*/)[0], post = p.raw.match(/\s*$/)[0];
+        p.node.nodeValue = pre + p.zh + post;
+      } else {
+        p.node.nodeValue = p.raw;
+      }
+    });
+    attrs.forEach(function (a) { a.el.setAttribute(a.attr, zh ? a.zh : a.raw); });
+    if (document.title !== undefined) document.title = zh ? titleZh : titleRaw;
+    if (meta && metaZh) meta.setAttribute("content", zh ? metaZh : metaRaw);
+    root.lang = zh ? "zh-Hant" : "en";
+    btn.textContent = zh ? "EN" : "繁";
+    btn.setAttribute("aria-label", zh ? "Switch to English" : "切換至繁體中文");
+    btn.title = zh ? "Switch to English" : "切換至繁體中文";
+    try { localStorage.setItem(KEY, zh ? "zh" : "en"); } catch (e) {}
+  }
+
+  btn.addEventListener("click", function () {
+    apply(root.lang === "zh-Hant" ? "en" : "zh-Hant");
+  });
+
+  var saved = "en";
+  try { saved = localStorage.getItem(KEY) || "en"; } catch (e) {}
+  if (saved === "zh") apply("zh-Hant");
+})();
+</script>
 <!-- WhatsApp chat button (self-contained; number is in the href) -->
 <style>
 .thoo-wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;height:54px;padding:0 15px;border-radius:9999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.12);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,box-shadow .25s ease}

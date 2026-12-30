@@ -2,7 +2,6 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -26,13 +25,15 @@
                 },
             },
         }
+    </script>
+<style>
         .logo-frame {
             border: 8px solid #000000;
             border-radius: 20px;
             width: 80px;
             height: 50px;
         }
-    </script>
+    </style>
 <title>The House of Owls | Contact</title>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-primary transition-colors duration-300">
@@ -117,11 +118,12 @@
       var n = (nameEl.value || '').trim();
       var m = (msgEl.value || '').trim();
       var r = (reachEl.value || '').trim();
-      var body = 'Hello The House of Owls,';
-      if (n) body += '\nMy name is ' + n + '.';
+      var zh = document.documentElement.lang === 'zh-Hant';
+      var body = zh ? '你好 The House of Owls，' : 'Hello The House of Owls,';
+      if (n) body += zh ? '\n我叫 ' + n + '。' : '\nMy name is ' + n + '.';
       if (m) body += '\n' + m;
-      if (r) body += '\nYou can reach me at ' + r + '.';
-      if (!n && !m && !r) body += " I'd like to enquire about a project.";
+      if (r) body += zh ? '\n可透過 ' + r + ' 聯絡我。' : '\nYou can reach me at ' + r + '.';
+      if (!n && !m && !r) body += zh ? '我想查詢一個項目。' : " I'd like to enquire about a project.";
       return body;
     }
 
@@ -143,6 +145,93 @@
       });
     });
   })();
+</script>
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var T = {"Home": "首頁", "Portfolio": "作品集", "EST. MMXXVI The House of Owls": "創於 MMXXVI The House of Owls", "ALL RIGHTS RESERVED": "版權所有", "The House of Owls | Contact": "The House of Owls | 聯絡", "Chapter X: The Conversation": "第十章：對話", "Prefer to skip the form?": "想跳過表格？", "My name is...": "我的名字是⋯", "I am writing to...": "我想查詢⋯", "Reach me at...": "聯絡方式⋯", "Full name": "姓名", "Your message or purpose": "訊息或查詢事項", "Email or phone (optional)": "電郵或電話（可選）", "Send on WhatsApp": "以 WhatsApp 發送", "Opens WhatsApp (+852 5545 1490) with your message pre-filled. Nothing is stored on this site.": "將開啟 WhatsApp（+852 5545 1490）並預填你的訊息。本站不會儲存任何內容。"};
+  var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
+  var KEY = "thoo-lang";
+  var root = document.documentElement;
+  var btn = document.getElementById("thoo-lang");
+  if (!btn || !document.body) return;
+
+  function translate(s) {
+    if (Object.prototype.hasOwnProperty.call(T, s)) return T[s];
+    for (var i = 0; i < RX.length; i++) if (RX[i][0].test(s)) return s.replace(RX[i][0], RX[i][1]);
+    return null;
+  }
+
+  var SKIP = ".thoo-lang,.thoo-wa,.material-symbols-outlined,script,style,noscript,svg";
+  var pairs = [], attrs = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
+  while ((n = walker.nextNode())) {
+    var pel = n.parentElement;
+    if (!pel || pel.closest(SKIP)) continue;
+    var raw = n.nodeValue || "";
+    var norm = raw.replace(/\s+/g, " ").trim();
+    if (!norm) continue;
+    var zh = translate(norm);
+    if (zh == null) continue;
+    pairs.push({ node: n, raw: raw, zh: zh });
+  }
+  var attrNames = ["placeholder", "title", "aria-label"];
+  Array.prototype.forEach.call(document.querySelectorAll("[placeholder],[title],[aria-label]"), function (el) {
+    if (el.closest(SKIP)) return;
+    attrNames.forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (v === null) return;
+      var zh = translate(v.trim());
+      if (zh != null) attrs.push({ el: el, attr: a, raw: v, zh: zh });
+    });
+  });
+
+  var titleRaw = document.title;
+  var titleZh = translate(titleRaw.replace(/\s+/g, " ").trim()) || titleRaw;
+  var meta = document.querySelector('meta[name="description"]');
+  var metaRaw = meta ? meta.getAttribute("content") : null;
+  var metaZh = metaRaw ? (translate(metaRaw.replace(/\s+/g, " ").trim()) || metaRaw) : null;
+
+  function apply(lang) {
+    var zh = lang === "zh-Hant";
+    pairs.forEach(function (p) {
+      if (zh) {
+        var pre = p.raw.match(/^\s*/)[0], post = p.raw.match(/\s*$/)[0];
+        p.node.nodeValue = pre + p.zh + post;
+      } else {
+        p.node.nodeValue = p.raw;
+      }
+    });
+    attrs.forEach(function (a) { a.el.setAttribute(a.attr, zh ? a.zh : a.raw); });
+    if (document.title !== undefined) document.title = zh ? titleZh : titleRaw;
+    if (meta && metaZh) meta.setAttribute("content", zh ? metaZh : metaRaw);
+    root.lang = zh ? "zh-Hant" : "en";
+    btn.textContent = zh ? "EN" : "繁";
+    btn.setAttribute("aria-label", zh ? "Switch to English" : "切換至繁體中文");
+    btn.title = zh ? "Switch to English" : "切換至繁體中文";
+    try { localStorage.setItem(KEY, zh ? "zh" : "en"); } catch (e) {}
+  }
+
+  btn.addEventListener("click", function () {
+    apply(root.lang === "zh-Hant" ? "en" : "zh-Hant");
+  });
+
+  var saved = "en";
+  try { saved = localStorage.getItem(KEY) || "en"; } catch (e) {}
+  if (saved === "zh") apply("zh-Hant");
+})();
 </script>
 <!-- WhatsApp chat button (self-contained; number is in the href) -->
 <style>
