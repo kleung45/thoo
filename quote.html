@@ -2,8 +2,6 @@
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Online Quote | The House of Owls</title>
-<meta name="description" content="Request an online quote from The House of Owls — tell us the space, area, budget range and timeline, and we'll reply on WhatsApp with a direction and budget range."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@300;400;500;600&amp;family=La+Belle+Aurore&amp;display=swap" rel="stylesheet"/>
@@ -27,6 +25,28 @@
 <style type="text/tailwindcss">
         body { background-color: #F9F9F7; }
     </style>
+<!-- SEO -->
+<title>Online Quote — Interior Design &amp; Fit-out | The House of Owls</title>
+<meta name="description" content="Request an online quote from The House of Owls — tell us the space, area, budget and timeline, and we&#x27;ll reply on WhatsApp with a design direction and budget range."/>
+<link rel="canonical" href="https://www.ooowls.com/quote.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="The House of Owls"/>
+<meta property="og:title" content="Online Quote — Interior Design &amp; Fit-out | The House of Owls"/>
+<meta property="og:description" content="Request an online quote from The House of Owls — tell us the space, area, budget and timeline, and we&#x27;ll reply on WhatsApp with a design direction and budget range."/>
+<meta property="og:url" content="https://www.ooowls.com/quote.html"/>
+<meta property="og:image" content="https://www.ooowls.com/images/web/og.jpg"/>
+<meta property="og:image:width" content="1392"/>
+<meta property="og:image:height" content="736"/>
+<meta property="og:image:alt" content="Ocean Ground café interior by The House of Owls"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Online Quote — Interior Design &amp; Fit-out | The House of Owls"/>
+<meta name="twitter:description" content="Request an online quote from The House of Owls — tell us the space, area, budget and timeline, and we&#x27;ll reply on WhatsApp with a design direction and budget range."/>
+<meta name="twitter:image" content="https://www.ooowls.com/images/web/og.jpg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ooowls.com/"},{"@type":"ListItem","position":2,"name":"Online Quote","item":"https://www.ooowls.com/quote.html"}]}</script>
+<!-- /SEO -->
 </head>
 <body class="font-display text-black antialiased">
 <div class="relative min-h-screen flex flex-col">
@@ -268,7 +288,8 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
 <script>
 (function () {
   var D = {
-    "page.title": ["Online Quote | The House of Owls", "網上報價 | The House of Owls"],
+    "page.title": ["Online Quote — Interior Design & Fit-out | The House of Owls", "網上報價——室內設計及裝修｜The House of Owls"],
+    "page.desc": ["Request an online quote from The House of Owls — tell us the space, area, budget and timeline, and we'll reply on WhatsApp with a design direction and budget range.", "向 The House of Owls 索取網上報價——告訴我們空間類型、面積、預算與時間，我們會透過 WhatsApp 回覆設計方向與預算範圍。"],
     "nav.home": ["Home", "首頁"], "nav.portfolio": ["Portfolio", "作品集"], "nav.services": ["Services", "服務"],
     "nav.quote": ["Quote", "網上報價"], "nav.notes": ["Notes", "筆記"], "nav.contact": ["Inquiry", "查詢"],
     "foot.est": ["EST. MMXXVI The House of Owls", "創於 MMXXVI The House of Owls"],
@@ -355,6 +376,7 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
       el.setAttribute('placeholder', zh ? v[1] : v[0]);
     });
     if (D['page.title']) document.title = zh ? D['page.title'][1] : D['page.title'][0];
+    if (D['page.desc']) { var mdsc = document.querySelector('meta[name="description"]'); if (mdsc) mdsc.setAttribute('content', zh ? D['page.desc'][1] : D['page.desc'][0]); }
     root.lang = zh ? 'zh-Hant' : 'en';
     btn.textContent = zh ? 'EN' : '繁';
     btn.setAttribute('aria-label', zh ? 'Switch to English' : '切換至繁體中文');

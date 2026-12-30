@@ -49,6 +49,28 @@
             scrollbar-width: none;
         }
     </style>
+<!-- SEO -->
+<title>Cosco-HIT — Workplace Interior, Hong Kong | The House of Owls</title>
+<meta name="description" content="Sonified Topography: a 450 sqm Cosco-HIT office in Hong Kong where ceiling, wall and furniture flow as one continuous landscape — by The House of Owls."/>
+<link rel="canonical" href="https://www.ooowls.com/cosco.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="The House of Owls"/>
+<meta property="og:title" content="Cosco-HIT — Workplace Interior, Hong Kong | The House of Owls"/>
+<meta property="og:description" content="Sonified Topography: a 450 sqm Cosco-HIT office in Hong Kong where ceiling, wall and furniture flow as one continuous landscape — by The House of Owls."/>
+<meta property="og:url" content="https://www.ooowls.com/cosco.html"/>
+<meta property="og:image" content="https://www.ooowls.com/images/web/cosco.jpg"/>
+<meta property="og:image:width" content="883"/>
+<meta property="og:image:height" content="1600"/>
+<meta property="og:image:alt" content="Cosco-HIT office interior, Hong Kong"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Cosco-HIT — Workplace Interior, Hong Kong | The House of Owls"/>
+<meta name="twitter:description" content="Sonified Topography: a 450 sqm Cosco-HIT office in Hong Kong where ceiling, wall and furniture flow as one continuous landscape — by The House of Owls."/>
+<meta name="twitter:image" content="https://www.ooowls.com/images/web/cosco.jpg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ooowls.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.ooowls.com/portfolio.html"},{"@type":"ListItem","position":3,"name":"Cosco-HIT","item":"https://www.ooowls.com/cosco.html"}]}</script>
+<!-- /SEO -->
 </head>
 <body class="font-display text-black antialiased">
 <div class="flex flex-col lg:flex-row w-full">
@@ -67,9 +89,9 @@
 </div>
 <div class="flex flex-col gap-4 mb-12">
 <div class="logo-frame"></div>
-<h1 class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
+<p class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
                         The House of Owls
-                    </h1>
+                    </p>
 </div>
 <div class="space-y-6">
 <div class="flex items-center gap-4 text-[10px] uppercase tracking-widest text-black/40">
@@ -119,27 +141,27 @@
 <div class="max-w-4xl mx-auto p-6 lg:p-24 space-y-16">
 <section class="space-y-8">
 <div class="relative aspect-video lg:aspect-[3/2] overflow-hidden bg-neutral-100">
-<img id="project-image" alt="The Library" class="gallery-image w-full h-full object-cover" src="/images/cosco-1.png" style="">
+<img id="project-image" alt="Cosco-HIT office interior, Hong Kong" class="gallery-image w-full h-full object-cover" src="/images/web/cosco.jpg" srcset="/images/web/cosco-800.jpg 800w, /images/web/cosco.jpg 883w" sizes="(max-width: 1024px) 100vw, 900px" width="883" height="1600" fetchpriority="high" decoding="async">
 <button onclick="prevImage()" class="absolute bottom-4 left-4 bg-white/90 hover:bg-white text-black text-[10px] uppercase tracking-widest px-4 py-2 border border-black/10 transition-colors">Prev</button>
 <button onclick="nextImage()" class="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-black text-[10px] uppercase tracking-widest px-4 py-2 border border-black/10 transition-colors">Next</button>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
 <div class="col-span-1 space-y-6">
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</p>
 <p class="text-sm" style="">Hong Kong, China</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</p>
 <p class="text-sm" style="">Cosco HIT Area: 450 sqm</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</p>
 <p class="text-sm" style="">July 2012</p>
 </div>
 </div>
 <div class="col-span-2 space-y-8">
-<h2 class="text-4xl font-serif italic leading-tight" style="">Sonified Topography: Translating Wave Forms into Frequency</h2>
+<h1 class="text-4xl font-serif italic leading-tight" style="">Sonified Topography: Translating Wave Forms into Frequency</h1>
 <div class="space-y-6 font-serif text-lg leading-relaxed text-black/80">
 <p class="" style="">
                                     challenges the static nature of interior design by introducing topological fluidity. The project rejects the conventional separation of ceiling, wall, and furniture, instead proposing a continuous architectural landscape derived from the geometry of ocean swells. The design creates an immersive environment where patrons dwell within an abstract seascape.
@@ -187,17 +209,18 @@
     </script>
 
     <script>
-        const image1 = "images/cosco-1.png";
+        const image1 = "images/web/cosco.jpg";
+        const image2 = image1;
         let currentIndex = 0;
         
         function nextImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex + 1) % 2;
             img.src = currentIndex === 0 ? image1 : image2;
         }
         
         function prevImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex - 1 + 2) % 2;
             img.src = currentIndex === 0 ? image1 : image2;
         }
@@ -219,7 +242,7 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
 <button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
 <script>
 (function () {
-  var T = {"Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Hong Kong, China": "中國香港", "July 2012": "2012 年 7 月", "Cosco HIT Area: 450 sqm": "Cosco HIT 面積：450 平方米", "Sonified Topography: Translating Wave Forms into Frequency": "聲化地形：將波形轉譯為頻率", "challenges the static nature of interior design by introducing topological fluidity. The project rejects the conventional separation of ceiling, wall, and furniture, instead proposing a continuous architectural landscape derived from the geometry of ocean swells. The design creates an immersive environment where patrons dwell within an abstract seascape.": "以拓撲流動性挑戰室內設計的靜態本質。項目摒棄天花板、牆壁與傢俬的慣常分割，改以海浪的幾何形態，提出一片連續的建築地景。設計營造出沉浸式的環境，讓訪客棲居於抽象的海景之中。", "\"The visual waves are given an auditory dimension through \"Sonified Topography.\" Using a process of data sonification, the specific wavelengths and frequencies of the ceiling forms are translated into a generative soundscape.\"": "「透過『聲化地形』，視覺的波浪被賦予聽覺的維度。我們運用數據聲音化的過程，把天花板形態的特定波長與頻率，轉譯為生成式的聲音景觀。」"};
+  var T = { "Cosco-HIT — Workplace Interior, Hong Kong | The House of Owls": "Cosco-HIT——香港辦公空間室內設計｜The House of Owls", "Sonified Topography: a 450 sqm Cosco-HIT office in Hong Kong where ceiling, wall and furniture flow as one continuous landscape — by The House of Owls.": "Sonified Topography：香港 450 平方米的 Cosco-HIT 辦公室，天花、牆身與傢俬連成一片連續地景——The House of Owls。","Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Hong Kong, China": "中國香港", "July 2012": "2012 年 7 月", "Cosco HIT Area: 450 sqm": "Cosco HIT 面積：450 平方米", "Sonified Topography: Translating Wave Forms into Frequency": "聲化地形：將波形轉譯為頻率", "challenges the static nature of interior design by introducing topological fluidity. The project rejects the conventional separation of ceiling, wall, and furniture, instead proposing a continuous architectural landscape derived from the geometry of ocean swells. The design creates an immersive environment where patrons dwell within an abstract seascape.": "以拓撲流動性挑戰室內設計的靜態本質。項目摒棄天花板、牆壁與傢俬的慣常分割，改以海浪的幾何形態，提出一片連續的建築地景。設計營造出沉浸式的環境，讓訪客棲居於抽象的海景之中。", "\"The visual waves are given an auditory dimension through \"Sonified Topography.\" Using a process of data sonification, the specific wavelengths and frequencies of the ceiling forms are translated into a generative soundscape.\"": "「透過『聲化地形』，視覺的波浪被賦予聽覺的維度。我們運用數據聲音化的過程，把天花板形態的特定波長與頻率，轉譯為生成式的聲音景觀。」"};
   var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
   var KEY = "thoo-lang";
   var root = document.documentElement;

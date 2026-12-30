@@ -49,6 +49,28 @@
             scrollbar-width: none;
         }
     </style>
+<!-- SEO -->
+<title>Kiara View — Residential Interior, Malaysia | The House of Owls</title>
+<meta name="description" content="Carved not built: a Malaysia apartment where curves and oval forms replace walls — a residential interior by Hong Kong studio The House of Owls."/>
+<link rel="canonical" href="https://www.ooowls.com/Kiara.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="The House of Owls"/>
+<meta property="og:title" content="Kiara View — Residential Interior, Malaysia | The House of Owls"/>
+<meta property="og:description" content="Carved not built: a Malaysia apartment where curves and oval forms replace walls — a residential interior by Hong Kong studio The House of Owls."/>
+<meta property="og:url" content="https://www.ooowls.com/Kiara.html"/>
+<meta property="og:image" content="https://www.ooowls.com/images/web/kiara-1.jpg"/>
+<meta property="og:image:width" content="1600"/>
+<meta property="og:image:height" content="893"/>
+<meta property="og:image:alt" content="Kiara View apartment interior with curved forms, Malaysia"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Kiara View — Residential Interior, Malaysia | The House of Owls"/>
+<meta name="twitter:description" content="Carved not built: a Malaysia apartment where curves and oval forms replace walls — a residential interior by Hong Kong studio The House of Owls."/>
+<meta name="twitter:image" content="https://www.ooowls.com/images/web/kiara-1.jpg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ooowls.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.ooowls.com/portfolio.html"},{"@type":"ListItem","position":3,"name":"Kiara View","item":"https://www.ooowls.com/Kiara.html"}]}</script>
+<!-- /SEO -->
 </head>
 <body class="font-display text-black antialiased">
 <div class="flex flex-col lg:flex-row w-full">
@@ -69,9 +91,9 @@
 </div>
 <div class="flex flex-col gap-4 mb-12">
 <div class="logo-frame"></div>
-<h1 class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
+<p class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
                         The House of Owls
-                    </h1>
+                    </p>
 </div>
 <div class="space-y-6">
 <div class="flex items-center gap-4 text-[10px] uppercase tracking-widest text-black/40">
@@ -121,7 +143,7 @@
 <div class="max-w-4xl mx-auto p-6 lg:p-24 space-y-16">
 <section class="space-y-8">
 <div class="relative aspect-video lg:aspect-[3/2] overflow-hidden bg-neutral-100">
-<img id="project-image" alt="Kiara View" class="gallery-image w-full h-full object-cover" src="/images/kiara-1.png" style="">
+<img id="project-image" alt="Kiara View apartment interior with curved forms, Malaysia" class="gallery-image w-full h-full object-cover" src="/images/web/kiara-1.jpg" srcset="/images/web/kiara-1-800.jpg 800w, /images/web/kiara-1.jpg 1600w" sizes="(max-width: 1024px) 100vw, 900px" width="1600" height="893" fetchpriority="high" decoding="async">
 <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
 <button onclick="prevImage()" class="bg-white/90 hover:bg-white px-2 py-1 border border-black/10 transition-colors">
 <span class="text-[10px] uppercase tracking-widest">Prev</span>
@@ -134,20 +156,20 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
 <div class="col-span-1 space-y-6">
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</p>
 <p class="text-sm" style="">Malaysia</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</p>
 <p class="text-sm" style="">Kiara View</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</p>
 <p class="text-sm" style="">July 2025</p>
 </div>
 </div>
 <div class="col-span-2 space-y-8">
-<h2 class="text-4xl font-serif italic leading-tight" style="">Carved Not Built. An Apartment That Breathes</h2>
+<h1 class="text-4xl font-serif italic leading-tight" style="">Carved Not Built. An Apartment That Breathes</h1>
 <div class="space-y-6 font-serif text-lg leading-relaxed text-black/80">
 <p class="" style="">
                                     In the heart of Malaysia, where the city moves fast, we designed a home that moves slow.
@@ -181,19 +203,19 @@ The Organic Suite is not a collection of rooms; it is a continuous landscape. Wa
 
 <script>
         const images = [
-            "images/kiara-1.png",
-            "images/kiara-2.png"
+            "images/web/kiara-1.jpg",
+            "images/web/kiara-2.jpg"
         ];
         let currentIndex = 0;
         
         function nextImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex + 1) % images.length;
             img.src = images[currentIndex];
         }
 
         function prevImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex - 1 + images.length) % images.length;
             img.src = images[currentIndex];
         }
@@ -225,7 +247,7 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
 <button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
 <script>
 (function () {
-  var T = {"Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Malaysia": "馬來西亞", "July 2025": "2025 年 7 月", "Carved Not Built. An Apartment That Breathes": "雕琢而非建造：一間會呼吸的公寓", "In the heart of Malaysia, where the city moves fast, we designed a home that moves slow. The Organic Suite is not a collection of rooms; it is a continuous landscape. Walk through the door and you are greeted not by walls, but by curves. The architecture has been softened, eroded like stone by an ancient river. Oval forms guide you forward. Corners melt into floors. The space feels infinite because nothing stops the eye—it simply flows.": "在馬來西亞腹地，城市走得飛快，我們卻設計了一個慢下來的家。Organic Suite 不是一組房間的堆疊，而是一片連續的地景。推門而入，迎接你的不是牆，而是曲線。建築被柔化，像石頭被遠古河流長年沖蝕。橢圓的形態引領你前行，牆角融化為地面。空間之所以無限，是因為視線從不被阻擋——它只是流動。", "\"Nothing here looks \"placed.\" The dining table curves up from the floor like a natural formation. The seating pod wraps around you like a protective gesture. These are not pieces of furniture; they are extensions of the architecture itself..\"": "「這裡沒有一件事物看起來是『擺放』上去的。餐桌自地面彎曲而起，渾然天成；座艙環抱你，像一個守護的姿態。它們不是傢俬，而是建築本身的延伸。」"};
+  var T = { "Kiara View — Residential Interior, Malaysia | The House of Owls": "Kiara View——馬來西亞住宅室內設計｜The House of Owls", "Carved not built: a Malaysia apartment where curves and oval forms replace walls — a residential interior by Hong Kong studio The House of Owls.": "以雕鑿取代建造：馬來西亞一個以弧線與橢圓形取代牆身的住宅，由香港室內設計工作室 The House of Owls 設計。","Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Malaysia": "馬來西亞", "July 2025": "2025 年 7 月", "Carved Not Built. An Apartment That Breathes": "雕琢而非建造：一間會呼吸的公寓", "In the heart of Malaysia, where the city moves fast, we designed a home that moves slow. The Organic Suite is not a collection of rooms; it is a continuous landscape. Walk through the door and you are greeted not by walls, but by curves. The architecture has been softened, eroded like stone by an ancient river. Oval forms guide you forward. Corners melt into floors. The space feels infinite because nothing stops the eye—it simply flows.": "在馬來西亞腹地，城市走得飛快，我們卻設計了一個慢下來的家。Organic Suite 不是一組房間的堆疊，而是一片連續的地景。推門而入，迎接你的不是牆，而是曲線。建築被柔化，像石頭被遠古河流長年沖蝕。橢圓的形態引領你前行，牆角融化為地面。空間之所以無限，是因為視線從不被阻擋——它只是流動。", "\"Nothing here looks \"placed.\" The dining table curves up from the floor like a natural formation. The seating pod wraps around you like a protective gesture. These are not pieces of furniture; they are extensions of the architecture itself..\"": "「這裡沒有一件事物看起來是『擺放』上去的。餐桌自地面彎曲而起，渾然天成；座艙環抱你，像一個守護的姿態。它們不是傢俬，而是建築本身的延伸。」"};
   var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
   var KEY = "thoo-lang";
   var root = document.documentElement;

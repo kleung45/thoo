@@ -49,6 +49,28 @@
             scrollbar-width: none;
         }
     </style>
+<!-- SEO -->
+<title>Nova — Multi-Sensory Headquarters, Hong Kong | The House of Owls</title>
+<meta name="description" content="The Nova Nexus: a multi-sensory, highly functional Hong Kong headquarters and a physical manifestation of the brand — by The House of Owls."/>
+<link rel="canonical" href="https://www.ooowls.com/nova.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="The House of Owls"/>
+<meta property="og:title" content="Nova — Multi-Sensory Headquarters, Hong Kong | The House of Owls"/>
+<meta property="og:description" content="The Nova Nexus: a multi-sensory, highly functional Hong Kong headquarters and a physical manifestation of the brand — by The House of Owls."/>
+<meta property="og:url" content="https://www.ooowls.com/nova.html"/>
+<meta property="og:image" content="https://www.ooowls.com/images/web/nova.jpg"/>
+<meta property="og:image:width" content="1600"/>
+<meta property="og:image:height" content="1073"/>
+<meta property="og:image:alt" content="Nova headquarters interior, Hong Kong"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Nova — Multi-Sensory Headquarters, Hong Kong | The House of Owls"/>
+<meta name="twitter:description" content="The Nova Nexus: a multi-sensory, highly functional Hong Kong headquarters and a physical manifestation of the brand — by The House of Owls."/>
+<meta name="twitter:image" content="https://www.ooowls.com/images/web/nova.jpg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ooowls.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.ooowls.com/portfolio.html"},{"@type":"ListItem","position":3,"name":"Nova","item":"https://www.ooowls.com/nova.html"}]}</script>
+<!-- /SEO -->
 </head>
 <body class="font-display text-black antialiased">
 <div class="flex flex-col lg:flex-row w-full">
@@ -67,9 +89,9 @@
 </div>
 <div class="flex flex-col gap-4 mb-12">
 <div class="logo-frame"></div>
-<h1 class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
+<p class="font-logo text-black text-xs font-light tracking-[0.4em] uppercase" style="">
                         The House of Owls
-                    </h1>
+                    </p>
 </div>
 <div class="space-y-6">
 <div class="flex items-center gap-4 text-[10px] uppercase tracking-widest text-black/40">
@@ -119,27 +141,27 @@
 <div class="max-w-4xl mx-auto p-6 lg:p-24 space-y-16">
 <section class="space-y-8">
 <div class="relative aspect-video lg:aspect-[3/2] overflow-hidden bg-neutral-100">
-<img id="project-image" alt="The Library" class="gallery-image w-full h-full object-cover" src="/images/nova-1.png" style="">
+<img id="project-image" alt="Nova headquarters interior, Hong Kong" class="gallery-image w-full h-full object-cover" src="/images/web/nova.jpg" srcset="/images/web/nova-800.jpg 800w, /images/web/nova.jpg 1600w" sizes="(max-width: 1024px) 100vw, 900px" width="1600" height="1073" fetchpriority="high" decoding="async">
 <button onclick="prevImage()" class="absolute bottom-4 left-4 bg-white/90 hover:bg-white text-black text-[10px] uppercase tracking-widest px-4 py-2 border border-black/10 transition-colors">Prev</button>
 <button onclick="nextImage()" class="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-black text-[10px] uppercase tracking-widest px-4 py-2 border border-black/10 transition-colors">Next</button>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
 <div class="col-span-1 space-y-6">
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Location</p>
 <p class="text-sm" style="">Hong Kong, China</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Scope</p>
 <p class="text-sm" style="">Nova</p>
 </div>
 <div>
-<h3 class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</h3>
+<p class="text-[10px] uppercase tracking-widest text-black/40 mb-2" style="">Year</p>
 <p class="text-sm" style="">July 2012</p>
 </div>
 </div>
 <div class="col-span-2 space-y-8">
-<h2 class="text-4xl font-serif italic leading-tight" style="">The Nova Nexus: Designing a Multi-Sensory Headquarters in Hong Kong</h2>
+<h1 class="text-4xl font-serif italic leading-tight" style="">The Nova Nexus: Designing a Multi-Sensory Headquarters in Hong Kong</h1>
 <div class="space-y-6 font-serif text-lg leading-relaxed text-black/80">
 <p class="" style="">
                                     The objective of this project was to design a new headquarters for Nova in the heart of Hong Kong. The brief called for a space that transcends the typical office environment. Nova required a headquarters that is not only highly functional for daily operations but also serves as a physical manifestation of their brand identity. The core challenge was to balance the utilitarian needs of a modern office with the aesthetic ambition of creating a powerful brand experience.
@@ -187,20 +209,17 @@
     </script>
 
     <script>
-        const images = [
-            "images/nova-1.png",
-            "https://lh3.googleusercontent.com/d/1it0v-sqcy2So2HscgREdbIDEnWKMgzBW"
-        ];
+        const images = ["images/web/nova.jpg"];
         let currentIndex = 0;
         
         function nextImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex + 1) % images.length;
             img.src = images[currentIndex];
         }
 
         function prevImage() {
-            const img = document.getElementById("project-image");
+            const img = document.getElementById("project-image"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
             currentIndex = (currentIndex - 1 + images.length) % images.length;
             img.src = images[currentIndex];
         }
@@ -222,7 +241,7 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
 <button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
 <script>
 (function () {
-  var T = {"Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Hong Kong, China": "中國香港", "July 2012": "2012 年 7 月", "The Nova Nexus: Designing a Multi-Sensory Headquarters in Hong Kong": "Nova Nexus：香港多感官總部設計", "The objective of this project was to design a new headquarters for Nova in the heart of Hong Kong. The brief called for a space that transcends the typical office environment. Nova required a headquarters that is not only highly functional for daily operations but also serves as a physical manifestation of their brand identity. The core challenge was to balance the utilitarian needs of a modern office with the aesthetic ambition of creating a powerful brand experience.": "本項目的目標，是在香港核心地帶為 Nova 設計新總部。設計任務要求一個超越典型辦公室的空間。Nova 需要的總部，不僅要高度支援日常運作，更要成為品牌識別的實體體現。核心挑戰在於，如何平衡現代辦公室的實用需求，與創造強大品牌體驗的美學抱負。", "\"To create a strong brand identity, we moved away from a single, monolithic design language. Instead, we curated a palette of contrasting materials that communicate different facets of the Nova brand\"": "「為了建立強烈的品牌識別，我們摒棄單一而龐大的設計語言，改為精心策劃一組對比的物料，傳達 Nova 品牌的不同面向。」"};
+  var T = { "Nova — Multi-Sensory Headquarters, Hong Kong | The House of Owls": "Nova——香港多感官總部室內設計｜The House of Owls", "The Nova Nexus: a multi-sensory, highly functional Hong Kong headquarters and a physical manifestation of the brand — by The House of Owls.": "The Nova Nexus：為 Nova 在香港設計的多感官總部，兼顧日常營運效率與品牌實體呈現——The House of Owls。","Notes": "筆記", "Services": "服務", "Quote": "網上報價", "Catalogue Raisonné": "作品目錄", "Back": "返回", "All": "全部", "Residential": "住宅", "Cultural": "文化", "Retail": "零售", "Office": "辦公", "Arts Installation": "藝術裝置", "Architecture": "建築", "Exhibition": "展覽", "Prev": "上一張", "Next": "下一張", "Location": "地點", "Scope": "設計範圍", "Year": "年份", "Previous": "上一個項目", "Next Project": "下一個項目", "Volume I: Materiality": "第一卷：材質", "Hong Kong, China": "中國香港", "July 2012": "2012 年 7 月", "The Nova Nexus: Designing a Multi-Sensory Headquarters in Hong Kong": "Nova Nexus：香港多感官總部設計", "The objective of this project was to design a new headquarters for Nova in the heart of Hong Kong. The brief called for a space that transcends the typical office environment. Nova required a headquarters that is not only highly functional for daily operations but also serves as a physical manifestation of their brand identity. The core challenge was to balance the utilitarian needs of a modern office with the aesthetic ambition of creating a powerful brand experience.": "本項目的目標，是在香港核心地帶為 Nova 設計新總部。設計任務要求一個超越典型辦公室的空間。Nova 需要的總部，不僅要高度支援日常運作，更要成為品牌識別的實體體現。核心挑戰在於，如何平衡現代辦公室的實用需求，與創造強大品牌體驗的美學抱負。", "\"To create a strong brand identity, we moved away from a single, monolithic design language. Instead, we curated a palette of contrasting materials that communicate different facets of the Nova brand\"": "「為了建立強烈的品牌識別，我們摒棄單一而龐大的設計語言，改為精心策劃一組對比的物料，傳達 Nova 品牌的不同面向。」"};
   var RX = [[/^Project (\d+) \/\/ Archive (\d+)$/, "項目 $1 // 檔案 $2"]];
   var KEY = "thoo-lang";
   var root = document.documentElement;
