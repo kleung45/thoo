@@ -63,6 +63,9 @@
 <a class="text-black/50 hover:text-black transition-colors" href="#light" data-i18n="toc.light">03 Lighting</a>
 </div>
 </section>
+<figure class="relative w-full overflow-hidden bg-neutral-100">
+<img class="w-full h-[34vh] lg:h-[46vh] max-h-[520px] min-h-[200px] object-cover" src="/images/web/cosco.jpg" onerror="this.onerror=null;this.src='https://www.ooowls.com/images/web/cosco.jpg'" alt="White geometric ceiling with recessed lighting" data-i18n-alt="img.hero.alt"/>
+</figure>
 
 <!-- Note 01: Façade -->
 <article class="border-t border-black/10" id="facade">
@@ -73,6 +76,9 @@
 <p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a1.meta">Façade &amp; shopfront</p>
 </aside>
 <div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<div class="aspect-[16/9] overflow-hidden bg-neutral-100 mb-8 border border-black/5">
+<img class="w-full h-full object-cover" src="/images/web/og.jpg" onerror="this.onerror=null;this.src='https://www.ooowls.com/images/web/og.jpg'" alt="Ocean Ground café counter with sculptural canopy and signage" data-i18n-alt="a1.img"/>
+</div>
 <p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a1.lead">A shopfront is not a signboard. It is the interface between a brand and the street — and most passers-by give it three seconds.</p>
 <div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
 <p data-i18n="a1.p1">Before a person reads a single word, they read light, contrast and shape. That is why shopfront design starts with distance, not decoration. Work from the far side of the street back to the threshold: what can be understood at five metres, at two metres, and at the door?</p>
@@ -108,6 +114,9 @@
 <p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a2.meta">Circulation &amp; merchandising</p>
 </aside>
 <div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<div class="aspect-[16/9] overflow-hidden bg-neutral-100 mb-8 border border-black/5">
+<img class="w-full h-full object-cover" src="/images/web/bmw4s.jpg" onerror="this.onerror=null;this.src='https://www.ooowls.com/images/web/bmw4s.jpg'" alt="BMW 4S showroom aisle with cars in a row" data-i18n-alt="a2.img"/>
+</div>
 <p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a2.lead">People rarely walk in a straight line. They drift, slow down, turn towards light and stop where something catches the eye. Retail planning is the craft of arranging those stops.</p>
 <div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
 <p data-i18n="a2.p1">The first step is to decide where the customer should end up — the till, the fitting room, the counter, the collection point — and draw a main aisle that leads there, gently, past the things you want them to see. A shop where everything is visible from the door usually has nothing to walk towards.</p>
@@ -141,6 +150,9 @@
 <p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a3.meta">Lighting</p>
 </aside>
 <div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<div class="aspect-[16/9] overflow-hidden bg-neutral-100 mb-8 border border-black/5">
+<img class="w-full h-full object-cover" src="/images/web/kiara-2.jpg" onerror="this.onerror=null;this.src='https://www.ooowls.com/images/web/kiara-2.jpg'" alt="Marble bathroom lit by daylight and a warm cove" data-i18n-alt="a3.img"/>
+</div>
 <p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a3.lead">Lighting is rarely about brightness. It is about contrast: what is lit, what is left dim, and where the eye is taken next.</p>
 <div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
 <p data-i18n="a3.p1">Think of a space as three overlapping layers of light. Ambient light makes the room usable. Accent light creates hierarchy. Mood light sets the temperature. Most disappointing interiors are simply one layer doing all three jobs at once.</p>
@@ -234,6 +246,10 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
     "toc.flow": ["02 Flow & display", "02 動線與陳列"],
     "toc.light": ["03 Lighting", "03 燈光"],
 
+    "img.hero.alt": ["White geometric ceiling with recessed lighting", "白色幾何天花與嵌入式燈光"],
+    "a1.img": ["Ocean Ground café counter with sculptural canopy and signage", "Ocean Ground 咖啡店吧檯、雕塑天幕與招牌"],
+    "a2.img": ["BMW 4S showroom aisle with cars in a row", "BMW 4S 展廳長廊與排列的汽車"],
+    "a3.img": ["Marble bathroom lit by daylight and a warm cove", "以日光與暖色燈槽照亮的大理石浴室"],
     "a1.title": ["The Façade: A Three-Second First Impression", "門面：三秒鐘的第一印象"],
     "a1.meta": ["Façade & shopfront", "門面與櫥窗"],
     "a1.lead": ["A shopfront is not a signboard. It is the interface between a brand and the street — and most passers-by give it three seconds.", "門面不是一塊招牌，而是品牌與街道之間的介面——而大多數路人只會給它三秒鐘。"],
@@ -300,6 +316,10 @@ html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft Jhen
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
       var v = D[el.getAttribute('data-i18n')]; if (!v) return;
       el.textContent = zh ? v[1] : v[0];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-alt]'), function (el) {
+      var v = D[el.getAttribute('data-i18n-alt')]; if (!v) return;
+      el.setAttribute('alt', zh ? v[1] : v[0]);
     });
     if (D['page.title']) document.title = zh ? D['page.title'][1] : D['page.title'][0];
     root.lang = zh ? 'zh-Hant' : 'en';
