@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Design Notes | The House of Owls</title>
+<meta name="description" content="Design notes from The House of Owls — short, practical theory on shopfronts, customer flow, display and lighting."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@300;400;500;600&amp;family=La+Belle+Aurore&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#000000", "page-bg": "#F9F9F7" },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "logo": ["Outfit", "sans-serif"],
+                        "handwritten": ["La Belle Aurore", "cursive"]
+                    },
+                    borderRadius: { "DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { background-color: #F9F9F7; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="font-display text-black antialiased">
+<div class="relative min-h-screen flex flex-col">
+
+<button id="menu-toggle" class="lg:hidden fixed top-4 right-4 z-50 p-2" aria-label="Open menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<header class="flex items-center justify-between px-4 lg:px-16 py-6 lg:py-10">
+<a href="index.html" class="font-serif text-xl tracking-tight text-black">The House of Owls</a>
+<nav id="mobile-nav" class="fixed inset-0 bg-[#F9F9F7] z-40 flex flex-col items-center justify-center gap-8 transform translate-x-full lg:translate-x-0 lg:static lg:flex-row lg:gap-10 lg:bg-transparent transition-transform duration-300">
+<button id="close-nav" class="lg:hidden absolute top-4 right-4 p-2" aria-label="Close menu">
+<span class="material-symbols-outlined">close</span>
+</button>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="services.html" data-i18n="nav.services">Services</a>
+<a class="text-black hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="notes.html" data-i18n="nav.notes">Notes</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="quote.html" data-i18n="nav.quote">Quote</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</header>
+
+<main class="flex-1">
+<!-- Hero -->
+<section class="px-6 lg:px-16 pt-8 pb-16 lg:pt-16 lg:pb-20 max-w-6xl mx-auto w-full">
+<p class="text-[10px] uppercase tracking-[0.4em] text-black/40" data-i18n="hero.eyebrow">Design Notes</p>
+<h1 class="font-serif italic font-light text-5xl md:text-6xl leading-tight mt-6" data-i18n="hero.title">Chapter VII: The Principles</h1>
+<p class="font-serif text-2xl md:text-3xl leading-snug text-black/80 mt-8 max-w-3xl" data-i18n="hero.lead">How a space works comes before how it looks.</p>
+<p class="text-base leading-relaxed text-black/60 mt-5 max-w-2xl" data-i18n="hero.body">Short notes on the thinking we bring to every project — shopfronts, customer flow and light. Read them before you brief any designer; they apply whether or not you work with us.</p>
+<div class="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-[10px] uppercase tracking-[0.3em]">
+<a class="text-black/50 hover:text-black transition-colors" href="#facade" data-i18n="toc.facade">01 Façade &amp; shopfront</a>
+<a class="text-black/50 hover:text-black transition-colors" href="#flow" data-i18n="toc.flow">02 Flow &amp; display</a>
+<a class="text-black/50 hover:text-black transition-colors" href="#light" data-i18n="toc.light">03 Lighting</a>
+</div>
+</section>
+
+<!-- Note 01: Façade -->
+<article class="border-t border-black/10" id="facade">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24 grid lg:grid-cols-12 gap-10">
+<aside class="lg:col-span-3">
+<span class="text-[10px] font-mono tracking-widest text-black/30">Note 01</span>
+<h2 class="font-serif italic text-3xl md:text-4xl leading-tight mt-4" data-i18n="a1.title">The Façade: A Three-Second First Impression</h2>
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a1.meta">Façade &amp; shopfront</p>
+</aside>
+<div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a1.lead">A shopfront is not a signboard. It is the interface between a brand and the street — and most passers-by give it three seconds.</p>
+<div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
+<p data-i18n="a1.p1">Before a person reads a single word, they read light, contrast and shape. That is why shopfront design starts with distance, not decoration. Work from the far side of the street back to the threshold: what can be understood at five metres, at two metres, and at the door?</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a1.h2">Three layers of information</h3>
+<p data-i18n="a1.p2">Far away, the eye catches silhouette and big shapes: the sign band, the opening of the window, the glow from inside. Mid-distance is for one message — a headline, a hero product, a seasonal image. Up close, details take over: materials, prices, opening hours, a QR code. Most weak shopfronts fail because all three layers are crammed into the first one.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a1.h3">Transparency invites people in</h3>
+<p data-i18n="a1.p3">Glazing is not only for display. When a passer-by can see light, stock and other people inside, the threshold feels lower. Keep the entrance zone clear, resist covering the glass with stacked posters, and put the brightest display where the street can actually see it.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a1.h4">Contrast over colour</h3>
+<p data-i18n="a1.p4">A street is already loud. A shopfront earns recognition through contrast in material and value — rough against smooth, dark against light, warm against cool — rather than by adding one more colour. Choose one dominant move and let everything else support it.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a1.h5">Light is the second signboard</h3>
+<p data-i18n="a1.p5">By day, the shopfront competes on brightness and contrast; by night, lighting does the work. Wash the sign band, spotlight the window focus, and keep the entrance the brightest point on the frontage so the eye knows where to step in. Avoid glare that blinds the very people you want to invite.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a1.h6">Design for change</h3>
+<p data-i18n="a1.p6">Promotions change every season. Leave room for replaceable panels, light boxes and poster frames that swap graphics without covering displays or breaking the proportions of the façade. A shopfront that cannot be updated is forced into a rebuild every year.</p>
+</div>
+<div class="mt-10 border-l border-black pl-6">
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40" data-i18n="a1.take">Takeaways</p>
+<ul class="mt-4 space-y-3 text-sm leading-relaxed text-black/70 list-disc pl-4">
+<li data-i18n="a1.t1">Three-second test: from across the street, can you tell what is sold, where the door is, and why you should walk in?</li>
+<li data-i18n="a1.t2">Keep the glass clear and the entrance zone uncluttered.</li>
+<li data-i18n="a1.t3">Reserve replaceable media space so promotions never cover the display.</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+
+<!-- Note 02: Flow -->
+<article class="border-t border-black/10" id="flow">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24 grid lg:grid-cols-12 gap-10">
+<aside class="lg:col-span-3">
+<span class="text-[10px] font-mono tracking-widest text-black/30">Note 02</span>
+<h2 class="font-serif italic text-3xl md:text-4xl leading-tight mt-4" data-i18n="a2.title">Flow &amp; Display: How Customers Walk Decides What They See</h2>
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a2.meta">Circulation &amp; merchandising</p>
+</aside>
+<div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a2.lead">People rarely walk in a straight line. They drift, slow down, turn towards light and stop where something catches the eye. Retail planning is the craft of arranging those stops.</p>
+<div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
+<p data-i18n="a2.p1">The first step is to decide where the customer should end up — the till, the fitting room, the counter, the collection point — and draw a main aisle that leads there, gently, past the things you want them to see. A shop where everything is visible from the door usually has nothing to walk towards.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a2.h2">Main aisle, secondary aisle</h3>
+<p data-i18n="a2.p2">The main aisle is wide, clear and reads as a route. Secondary aisles are narrower and lead to display faces. The difference in width tells the customer where to walk and where to browse. Keep the main aisle free of obstacles — one stand in the wrong place turns a route into a dead end.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a2.h3">A pause every few steps</h3>
+<p data-i18n="a2.p3">Move through the shop in segments: an opening zone for new arrivals or a seasonal story, a middle zone for exploration, and a destination at the back. Give each segment one focal point — a plinth, a lit niche, a change of floor or ceiling — so the eye is handed on from one to the next instead of racing to the exit.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a2.h4">Front of house, back of house</h3>
+<p data-i18n="a2.p4">Staff routes and restocking should never cross the customer's path. Keep storage doors out of sight, stack best sellers where they are quick to refill, and plan the till so queues do not block the entrance or the display.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a2.h5">Check it on foot</h3>
+<p data-i18n="a2.p5">Drawings hide how a shop feels. Walk the plan at real pace, turn at each threshold, and try to spot the display from where a customer would actually stand. A sightline that exists only on paper does not exist.</p>
+</div>
+<div class="mt-10 border-l border-black pl-6">
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40" data-i18n="a2.take">Takeaways</p>
+<ul class="mt-4 space-y-3 text-sm leading-relaxed text-black/70 list-disc pl-4">
+<li data-i18n="a2.t1">Decide the destination first, then draw the main aisle towards it.</li>
+<li data-i18n="a2.t2">One focal point every few steps hands the eye along.</li>
+<li data-i18n="a2.t3">Keep staff routes and restocking out of the customer's way.</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+
+<!-- Note 03: Light -->
+<article class="border-t border-black/10" id="light">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24 grid lg:grid-cols-12 gap-10">
+<aside class="lg:col-span-3">
+<span class="text-[10px] font-mono tracking-widest text-black/30">Note 03</span>
+<h2 class="font-serif italic text-3xl md:text-4xl leading-tight mt-4" data-i18n="a3.title">Light in Three Layers</h2>
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mt-5" data-i18n="a3.meta">Lighting</p>
+</aside>
+<div class="lg:col-span-9 lg:pl-8 max-w-3xl">
+<p class="font-serif text-xl md:text-2xl text-black/85 leading-relaxed" data-i18n="a3.lead">Lighting is rarely about brightness. It is about contrast: what is lit, what is left dim, and where the eye is taken next.</p>
+<div class="mt-8 space-y-6 text-base leading-relaxed text-black/70">
+<p data-i18n="a3.p1">Think of a space as three overlapping layers of light. Ambient light makes the room usable. Accent light creates hierarchy. Mood light sets the temperature. Most disappointing interiors are simply one layer doing all three jobs at once.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a3.h2">Ambient: an even floor of light</h3>
+<p data-i18n="a3.p2">Ambient light should be even and unremarkable. Its job is to remove dark corners and let people move safely, not to impress. If the ceiling is a field of identical downlights, the room has no hierarchy left to give.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a3.h3">Accent: contrast builds hierarchy</h3>
+<p data-i18n="a3.p3">Accent light makes one thing matter more than its neighbour. Aim it at the product, the plinth, the picture, the counter — and keep it roughly two to three times brighter than the light around it. Control the beam, the angle and the shielding so the brightness lands on the object, not in the customer's eyes.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a3.h4">Mood: colour temperature and rendering</h3>
+<p data-i18n="a3.p4">Warm light flatters timber, fabric and food; neutral light keeps metal and stone honest. Choose sources with a high colour rendering index so products hold their true colour, and keep colour temperature consistent within one view — warm near the dining table, cooler at the display window, never both in the same glance.</p>
+<h3 class="font-serif italic text-2xl text-black pt-4" data-i18n="a3.h5">The window box</h3>
+<p data-i18n="a3.p5">A shop window should read brighter than the street around it. The contrast turns the whole window into a lit box that pulls the eye from a distance. Light the background first, then the product, then the floor — and never let a lamp shine straight out at passers-by.</p>
+</div>
+<div class="mt-10 border-l border-black pl-6">
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40" data-i18n="a3.take">Takeaways</p>
+<ul class="mt-4 space-y-3 text-sm leading-relaxed text-black/70 list-disc pl-4">
+<li data-i18n="a3.t1">Three layers, three jobs: ambient for use, accent for hierarchy, mood for temperature.</li>
+<li data-i18n="a3.t2">Accent works through contrast — roughly two to three times the surroundings.</li>
+<li data-i18n="a3.t3">Match colour temperature to material and keep it consistent within a view.</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+
+<!-- CTA -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-20 lg:py-28 flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+<div>
+<h2 class="font-serif italic text-4xl md:text-5xl leading-tight" data-i18n="cta.title">Want this thinking applied to your space?</h2>
+<p class="text-black/60 mt-4 max-w-xl leading-relaxed" data-i18n="cta.body">Tell us the basics and we'll come back with a direction and a budget range.</p>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<a href="quote.html" class="inline-flex items-center gap-3 border border-black px-8 py-4 hover:bg-black hover:text-white transition-colors">
+<span class="text-xs tracking-[0.25em] uppercase font-medium" data-i18n="cta.quote">Online Quote</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<a href="services.html" class="text-[10px] uppercase tracking-[0.3em] text-black/50 hover:text-black transition-colors" data-i18n="cta.services">Our Services</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="border-t border-black/10 px-6 lg:px-16 py-8 lg:py-10 flex flex-col md:flex-row justify-between gap-4 text-[10px] uppercase tracking-[0.3em] text-black/40">
+<span data-i18n="foot.est">EST. MMXXVI The House of Owls</span>
+<nav class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="hover:text-black transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="hover:text-black transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="hover:text-black transition-colors" href="services.html" data-i18n="nav.services">Services</a>
+<a class="hover:text-black transition-colors" href="quote.html" data-i18n="nav.quote">Quote</a>
+<a class="hover:text-black transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</footer>
+</div>
+
+<script>
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    var closeNav = document.getElementById('close-nav');
+    if (menuToggle && mobileNav && closeNav) {
+        menuToggle.addEventListener('click', function () { mobileNav.classList.remove('translate-x-full'); });
+        closeNav.addEventListener('click', function () { mobileNav.classList.add('translate-x-full'); });
+    }
+</script>
+
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var D = {
+    "page.title": ["Design Notes | The House of Owls", "設計筆記 | The House of Owls"],
+    "nav.home": ["Home", "首頁"], "nav.portfolio": ["Portfolio", "作品集"], "nav.services": ["Services", "服務"],
+    "nav.notes": ["Notes", "筆記"], "nav.quote": ["Quote", "網上報價"], "nav.contact": ["Inquiry", "查詢"],
+    "foot.est": ["EST. MMXXVI The House of Owls", "創於 MMXXVI The House of Owls"],
+    "hero.eyebrow": ["Design Notes", "設計筆記"],
+    "hero.title": ["Chapter VII: The Principles", "第七章：原理"],
+    "hero.lead": ["How a space works comes before how it looks.", "空間怎樣運作，先於它看上去怎樣。"],
+    "hero.body": ["Short notes on the thinking we bring to every project — shopfronts, customer flow and light. Read them before you brief any designer; they apply whether or not you work with us.", "這是我們帶進每個項目的思考——門面、動線與燈光。在找任何設計師之前先讀一次；無論最後是否與我們合作，這些原則都適用。"],
+    "toc.facade": ["01 Façade & shopfront", "01 門面與櫥窗"],
+    "toc.flow": ["02 Flow & display", "02 動線與陳列"],
+    "toc.light": ["03 Lighting", "03 燈光"],
+
+    "a1.title": ["The Façade: A Three-Second First Impression", "門面：三秒鐘的第一印象"],
+    "a1.meta": ["Façade & shopfront", "門面與櫥窗"],
+    "a1.lead": ["A shopfront is not a signboard. It is the interface between a brand and the street — and most passers-by give it three seconds.", "門面不是一塊招牌，而是品牌與街道之間的介面——而大多數路人只會給它三秒鐘。"],
+    "a1.p1": ["Before a person reads a single word, they read light, contrast and shape. That is why shopfront design starts with distance, not decoration. Work from the far side of the street back to the threshold: what can be understood at five metres, at two metres, and at the door?", "人還未讀到任何一個字，就已經先讀到光、對比與形狀。所以門面設計應由距離出發，而不是由裝飾出發。由街對面一步步推回門口：五米外看得懂什麼？兩米時看到什麼？到了門前又看到什麼？"],
+    "a1.h2": ["Three layers of information", "資訊分三層"],
+    "a1.p2": ["Far away, the eye catches silhouette and big shapes: the sign band, the opening of the window, the glow from inside. Mid-distance is for one message — a headline, a hero product, a seasonal image. Up close, details take over: materials, prices, opening hours, a QR code. Most weak shopfronts fail because all three layers are crammed into the first one.", "遠看，眼睛先捉到輪廓與大形：招牌帶、櫥窗開口、室內透出的光。中距離只應該講一句話——一個主標語、一件主打商品或一張季節主視覺。近距離才輪到細節：材質、價錢、營業時間、二維碼。許多失敗的門面，都是把三層資訊全部塞進第一層。"],
+    "a1.h3": ["Transparency invites people in", "通透感就是邀請"],
+    "a1.p3": ["Glazing is not only for display. When a passer-by can see light, stock and other people inside, the threshold feels lower. Keep the entrance zone clear, resist covering the glass with stacked posters, and put the brightest display where the street can actually see it.", "玻璃不止用來展示。當路人看得見店內的光、貨品與其他人，門檻的感覺就會降低。入口一帶要保持淨空，忍住不用層層海報遮住玻璃，並把最亮的陳列放在街道真正看得見的位置。"],
+    "a1.h4": ["Contrast over colour", "靠對比，不靠顏色"],
+    "a1.p4": ["A street is already loud. A shopfront earns recognition through contrast in material and value — rough against smooth, dark against light, warm against cool — rather than by adding one more colour. Choose one dominant move and let everything else support it.", "街道本身已經夠嘈。門面要建立辨識度，靠的是材質與明暗的對比——粗糙對光滑、深對淺、暖對冷——而不是再加一種顏色。選定一個主導動作，其餘一切配合它。"],
+    "a1.h5": ["Light is the second signboard", "燈光就是第二塊招牌"],
+    "a1.p5": ["By day, the shopfront competes on brightness and contrast; by night, lighting does the work. Wash the sign band, spotlight the window focus, and keep the entrance the brightest point on the frontage so the eye knows where to step in. Avoid glare that blinds the very people you want to invite.", "日間，門面靠明亮與對比競爭；夜間，就由燈光接手。洗亮招牌帶、用重點燈打亮櫥窗焦點，並讓入口成為整個立面最亮的一點，眼睛就知道該往哪裡走進去。避免眩光——那只會刺眼，趕走你想邀請的人。"],
+    "a1.h6": ["Design for change", "為更換而設計"],
+    "a1.p6": ["Promotions change every season. Leave room for replaceable panels, light boxes and poster frames that swap graphics without covering displays or breaking the proportions of the façade. A shopfront that cannot be updated is forced into a rebuild every year.", "推廣每季都變。預留可替換的燈箱、海報位與掛畫位，換畫面時不必遮住陳列，也不必破壞立面的比例。一個無法更新的門面，每年都只能被逼著大改。"],
+    "a1.take": ["Takeaways", "記住這三點"],
+    "a1.t1": ["Three-second test: from across the street, can you tell what is sold, where the door is, and why you should walk in?", "三秒測試：站在街對面看，能否說出你賣什麼、入口在哪、為何要入？"],
+    "a1.t2": ["Keep the glass clear and the entrance zone uncluttered.", "玻璃保持通透，入口範圍保持淨空。"],
+    "a1.t3": ["Reserve replaceable media space so promotions never cover the display.", "預留可替換的廣告位，推廣更新不犧牲陳列。"],
+
+    "a2.title": ["Flow & Display: How Customers Walk Decides What They See", "動線與陳列：顧客怎樣走，決定他看到什麼"],
+    "a2.meta": ["Circulation & merchandising", "動線與陳列"],
+    "a2.lead": ["People rarely walk in a straight line. They drift, slow down, turn towards light and stop where something catches the eye. Retail planning is the craft of arranging those stops.", "人很少直線行走。他們會漂移、放慢、轉向有光的地方，並在吸引目光的位置停下來。零售規劃，就是一門安排這些停頓的功夫。"],
+    "a2.p1": ["The first step is to decide where the customer should end up — the till, the fitting room, the counter, the collection point — and draw a main aisle that leads there, gently, past the things you want them to see. A shop where everything is visible from the door usually has nothing to walk towards.", "第一步是決定顧客最終應走到哪裡——收銀處、試身室、吧檯或取貨點——然後鋪一條主通道，溫和地引領他們經過你想讓他們看見的東西。一間由門口就看完所有的店，往往沒有讓人想走過去的理由。"],
+    "a2.h2": ["Main aisle, secondary aisle", "主通道與次通道"],
+    "a2.p2": ["The main aisle is wide, clear and reads as a route. Secondary aisles are narrower and lead to display faces. The difference in width tells the customer where to walk and where to browse. Keep the main aisle free of obstacles — one stand in the wrong place turns a route into a dead end.", "主通道要寬、要淨，讀起來是一條路。次通道較窄，通向陳列面。寬度的差異，本身就告訴顧客哪裡走、哪裡看。主通道上不要放障礙物——一個擺錯位置的花車，就足以令一條路變成死胡同。"],
+    "a2.h3": ["A pause every few steps", "每隔幾步一個停頓"],
+    "a2.p3": ["Move through the shop in segments: an opening zone for new arrivals or a seasonal story, a middle zone for exploration, and a destination at the back. Give each segment one focal point — a plinth, a lit niche, a change of floor or ceiling — so the eye is handed on from one to the next instead of racing to the exit.", "把店舖分成數段：入口區放新品或季度主題，中場讓人探索，深處設置目的地。每一段給一個焦點——一個展台、一個打光的壁龕、一次地面或天花的轉換——讓視線被逐段交接，而不是一口氣衝到出口。"],
+    "a2.h4": ["Front of house, back of house", "前場與後勤"],
+    "a2.p4": ["Staff routes and restocking should never cross the customer's path. Keep storage doors out of sight, stack best sellers where they are quick to refill, and plan the till so queues do not block the entrance or the display.", "店員動線與補貨路線不應穿過顧客動線。倉門要收藏好，最好賣的貨放在容易補貨的位置，收銀位置要編排好，令排隊永不會塞住入口或陳列。"],
+    "a2.h5": ["Check it on foot", "用腳步驗證"],
+    "a2.p5": ["Drawings hide how a shop feels. Walk the plan at real pace, turn at each threshold, and try to spot the display from where a customer would actually stand. A sightline that exists only on paper does not exist.", "圖紙看不出店舖的感覺。按真實步速走一次平面圖，在每個接駁位轉彎，並試著從顧客真正站立的位置尋找陳列。只存在於紙上的視線，並不存在。"],
+    "a2.take": ["Takeaways", "記住這三點"],
+    "a2.t1": ["Decide the destination first, then draw the main aisle towards it.", "先決定目的地，再畫一條通往它的主通道。"],
+    "a2.t2": ["One focal point every few steps hands the eye along.", "每隔幾步設一個焦點，把視線逐段交接。"],
+    "a2.t3": ["Keep staff routes and restocking out of the customer's way.", "員工與補貨動線不穿越顧客通道。"],
+
+    "a3.title": ["Light in Three Layers", "燈光的三層"],
+    "a3.meta": ["Lighting", "燈光"],
+    "a3.lead": ["Lighting is rarely about brightness. It is about contrast: what is lit, what is left dim, and where the eye is taken next.", "燈光很少是鬥光，而是鬥對比：照亮什麼、留下什麼偏暗、以及把眼睛帶到哪裡。"],
+    "a3.p1": ["Think of a space as three overlapping layers of light. Ambient light makes the room usable. Accent light creates hierarchy. Mood light sets the temperature. Most disappointing interiors are simply one layer doing all three jobs at once.", "把空間想成三層重疊的光。基礎照明讓房間可用；重點照明建立主次；氛圍照明決定溫度。大多數令人失望的室內，都只是用一層光勉強做齊三件事。"],
+    "a3.h2": ["Ambient: an even floor of light", "基礎光：均勻的地板"],
+    "a3.p2": ["Ambient light should be even and unremarkable. Its job is to remove dark corners and let people move safely, not to impress. If the ceiling is a field of identical downlights, the room has no hierarchy left to give.", "基礎光要均勻、不搶眼。它的任務是消除暗角、讓人安全走動，而不是用來表演。如果天花板是一整片一模一樣的筒燈，房間就再沒有主次可言。"],
+    "a3.h3": ["Accent: contrast builds hierarchy", "重點光：用對比建立主次"],
+    "a3.p3": ["Accent light makes one thing matter more than its neighbour. Aim it at the product, the plinth, the picture, the counter — and keep it roughly two to three times brighter than the light around it. Control the beam, the angle and the shielding so the brightness lands on the object, not in the customer's eyes.", "重點光令一件東西比旁邊的更重要。對準商品、展台、畫作、吧檯——亮度大約是周圍的兩至三倍。控制光束角、角度與遮光，讓光落在物件上，而不是落在顧客眼裡。"],
+    "a3.h4": ["Mood: colour temperature and rendering", "氛圍光：色溫與顯色"],
+    "a3.p4": ["Warm light flatters timber, fabric and food; neutral light keeps metal and stone honest. Choose sources with a high colour rendering index so products hold their true colour, and keep colour temperature consistent within one view — warm near the dining table, cooler at the display window, never both in the same glance.", "暖光襯托木、布與食物；中性光令金屬與石材不失真。選顯色指數高的光源，讓商品保持原色；同一視線內保持色溫一致——餐桌旁用暖光、櫥窗用較冷的光，但不要同一眼看到兩種。"],
+    "a3.h5": ["The window box", "櫥窗光盒"],
+    "a3.p5": ["A shop window should read brighter than the street around it. The contrast turns the whole window into a lit box that pulls the eye from a distance. Light the background first, then the product, then the floor — and never let a lamp shine straight out at passers-by.", "櫥窗應該比周圍街道更亮。這個對比會把整個櫥窗變成一個發光盒子，從遠處把目光拉過來。先打亮背景，再打亮商品，最後才是地面——也不要讓燈直接射向路人。"],
+    "a3.take": ["Takeaways", "記住這三點"],
+    "a3.t1": ["Three layers, three jobs: ambient for use, accent for hierarchy, mood for temperature.", "三層光、三件事：基礎照用、重點定主次、氛圍定溫度。"],
+    "a3.t2": ["Accent works through contrast — roughly two to three times the surroundings.", "重點光靠對比發揮——大約是周圍的兩至三倍。"],
+    "a3.t3": ["Match colour temperature to material and keep it consistent within a view.", "按材質選色溫，同一視線內保持一致。"],
+
+    "cta.title": ["Want this thinking applied to your space?", "想把這套思路用到你的空間？"],
+    "cta.body": ["Tell us the basics and we'll come back with a direction and a budget range.", "講講基本資料，我們會回覆設計方向與預算範圍。"],
+    "cta.quote": ["Online Quote", "網上報價"],
+    "cta.services": ["Our Services", "我們的服務"]
+  };
+  window.thooD = D;
+  var root = document.documentElement, btn = document.getElementById('thoo-lang');
+  if (!btn) return;
+  function apply(lang) {
+    var zh = lang === 'zh-Hant';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = D[el.getAttribute('data-i18n')]; if (!v) return;
+      el.textContent = zh ? v[1] : v[0];
+    });
+    if (D['page.title']) document.title = zh ? D['page.title'][1] : D['page.title'][0];
+    root.lang = zh ? 'zh-Hant' : 'en';
+    btn.textContent = zh ? 'EN' : '繁';
+    btn.setAttribute('aria-label', zh ? 'Switch to English' : '切換至繁體中文');
+    btn.title = zh ? 'Switch to English' : '切換至繁體中文';
+    try { localStorage.setItem('thoo-lang', zh ? 'zh' : 'en'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('thoo-lang-change'));
+  }
+  btn.addEventListener('click', function () { apply(root.lang === 'zh-Hant' ? 'en' : 'zh-Hant'); });
+  var saved = 'en';
+  try { saved = localStorage.getItem('thoo-lang') || 'en'; } catch (e) {}
+  if (saved === 'zh') apply('zh-Hant');
+})();
+</script>
+
+<!-- WhatsApp chat button (self-contained; number is in the href) -->
+<style>
+.thoo-wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;height:54px;padding:0 15px;border-radius:9999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.12);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,box-shadow .25s ease}
+.thoo-wa:hover,.thoo-wa:focus-visible{background:#1EBE5A;box-shadow:0 14px 30px rgba(0,0,0,.26),0 2px 6px rgba(0,0,0,.14)}
+.thoo-wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.thoo-wa-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}
+.thoo-wa-label{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin-left .35s cubic-bezier(.2,.8,.2,1)}
+.thoo-wa:hover .thoo-wa-label,.thoo-wa:focus-visible .thoo-wa-label{max-width:92px;opacity:1;margin-left:8px}
+@media (max-width:640px){.thoo-wa{right:16px;bottom:16px;height:50px;width:50px;padding:0;justify-content:center}.thoo-wa-label{display:none}}
+@media print{.thoo-wa{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-wa{transition:none}}
+</style>
+<a class="thoo-wa" href="https://wa.me/85255451490?text=Hello%20The%20House%20of%20Owls%2C%20I%27d%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with The House of Owls on WhatsApp: +852 5545 1490" title="WhatsApp +852 5545 1490">
+<span class="thoo-wa-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="thoo-wa-label">WhatsApp</span>
+</a>
+</body></html>
