@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Online Quote | The House of Owls</title>
+<meta name="description" content="Request an online quote from The House of Owls — tell us the space, area, budget range and timeline, and we'll reply on WhatsApp with a direction and budget range."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@300;400;500;600&amp;family=La+Belle+Aurore&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#000000", "page-bg": "#F9F9F7" },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "logo": ["Outfit", "sans-serif"],
+                        "handwritten": ["La Belle Aurore", "cursive"]
+                    },
+                    borderRadius: { "DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { background-color: #F9F9F7; }
+    </style>
+</head>
+<body class="font-display text-black antialiased">
+<div class="relative min-h-screen flex flex-col">
+
+<button id="menu-toggle" class="lg:hidden fixed top-4 right-4 z-50 p-2" aria-label="Open menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<header class="flex items-center justify-between px-4 lg:px-16 py-6 lg:py-10">
+<a href="index.html" class="font-serif text-xl tracking-tight text-black">The House of Owls</a>
+<nav id="mobile-nav" class="fixed inset-0 bg-[#F9F9F7] z-40 flex flex-col items-center justify-center gap-8 transform translate-x-full lg:translate-x-0 lg:static lg:flex-row lg:gap-10 lg:bg-transparent transition-transform duration-300">
+<button id="close-nav" class="lg:hidden absolute top-4 right-4 p-2" aria-label="Close menu">
+<span class="material-symbols-outlined">close</span>
+</button>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="services.html" data-i18n="nav.services">Services</a>
+<a class="text-black hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="quote.html" data-i18n="nav.quote">Quote</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</header>
+
+<main class="flex-1">
+<section class="px-6 lg:px-16 pt-8 pb-14 lg:pb-20 max-w-6xl mx-auto w-full">
+<p class="text-[10px] uppercase tracking-[0.4em] text-black/40" data-i18n="hero.eyebrow">Online Quote</p>
+<h1 class="font-serif italic font-light text-5xl md:text-6xl leading-tight mt-6" data-i18n="hero.title">Chapter IX: The Quote</h1>
+<p class="font-serif text-xl md:text-2xl leading-snug text-black/80 mt-8 max-w-2xl" data-i18n="hero.lead">Tell us about the space. We'll come back with a direction and a budget range.</p>
+<p class="text-sm text-black/50 mt-4 max-w-2xl" data-i18n="hero.note">About a minute to complete. Nothing is stored on this site — the form simply prepares a WhatsApp message for you to send.</p>
+</section>
+
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-14 lg:py-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+<form id="quote-form" class="lg:col-span-8 space-y-12" novalidate>
+<!-- 01 space type -->
+<fieldset class="border-0 p-0 m-0">
+<legend class="flex items-baseline gap-4 mb-6 p-0">
+<span class="text-[10px] font-mono tracking-widest text-black/30">01</span>
+<span class="font-serif text-2xl" data-i18n="q.space.legend">What kind of space is it?</span>
+</legend>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="retail"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.retail">Retail shop</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="fnb"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.fnb">F&amp;B</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="office"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.office">Office</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="residence"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.residence">Residence</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="exhibition"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.exhibition">Exhibition / Pop-up</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="space" value="other"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.space.other">Other</span></label>
+</div>
+<p class="hidden text-xs text-red-700 mt-3" data-err="space" data-i18n="err.space">Please choose a type of space.</p>
+</fieldset>
+
+<!-- 02 stage -->
+<fieldset class="border-0 p-0 m-0">
+<legend class="flex items-baseline gap-4 mb-6 p-0">
+<span class="text-[10px] font-mono tracking-widest text-black/30">02</span>
+<span class="font-serif text-2xl" data-i18n="q.stage.legend">What stage is the project at?</span>
+</legend>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="stage" value="new"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.stage.new">New opening</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="stage" value="renovation"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.stage.reno">Renovation</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="stage" value="partial"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.stage.partial">Partial works</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="stage" value="design"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.stage.design">Design only</span></label>
+<label class="cursor-pointer"><input class="peer sr-only" type="radio" name="stage" value="unsure"/><span class="block border border-black/15 px-4 py-3 text-[11px] uppercase tracking-[0.15em] text-black/70 hover:border-black/40 transition-colors peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" data-i18n="opt.stage.unsure">Not sure yet</span></label>
+</div>
+<p class="hidden text-xs text-red-700 mt-3" data-err="stage" data-i18n="err.stage">Please choose a project stage.</p>
+</fieldset>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+<!-- 03 area -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-area">
+<span class="text-[10px] font-mono tracking-widest text-black/30">03</span>
+<span class="font-serif text-2xl" data-i18n="q.area.legend">Approximate area</span>
+</label>
+<div class="flex items-baseline gap-3 border-b border-black/20 focus-within:border-black transition-colors">
+<input class="w-full bg-transparent border-0 focus:ring-0 text-xl py-2 px-0" id="q-area" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1,200" data-i18n-ph="ph.area"/>
+<span class="text-sm text-black/50 whitespace-nowrap" data-i18n="q.area.unit">sq ft</span>
+</div>
+</div>
+<!-- 04 location -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-location">
+<span class="text-[10px] font-mono tracking-widest text-black/30">04</span>
+<span class="font-serif text-2xl" data-i18n="q.location.legend">Where is the space?</span>
+</label>
+<input class="w-full bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-xl py-2 px-0 transition-colors" id="q-location" type="text" placeholder="District or city, e.g. Central" data-i18n-ph="ph.location"/>
+</div>
+<!-- 05 budget -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-budget">
+<span class="text-[10px] font-mono tracking-widest text-black/30">05</span>
+<span class="font-serif text-2xl" data-i18n="q.budget.legend">Budget range</span>
+</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-xl py-2 pl-0 pr-10 transition-colors" id="q-budget">
+<option value="" data-i18n="opt.select">Select…</option>
+<option value="under500" data-i18n="opt.budget.a">Under HK$500k</option>
+<option value="500to1m" data-i18n="opt.budget.b">HK$500k – 1M</option>
+<option value="1mto2m" data-i18n="opt.budget.c">HK$1M – 2M</option>
+<option value="over2m" data-i18n="opt.budget.d">Above HK$2M</option>
+<option value="unsure" data-i18n="opt.budget.unsure">Not sure yet</option>
+</select>
+<span class="pointer-events-none absolute right-1 bottom-3 text-black/40 material-symbols-outlined !text-base">expand_more</span>
+</div>
+</div>
+<!-- 06 opening -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-opening">
+<span class="text-[10px] font-mono tracking-widest text-black/30">06</span>
+<span class="font-serif text-2xl" data-i18n="q.opening.legend">Target opening</span>
+</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-xl py-2 pl-0 pr-10 transition-colors" id="q-opening">
+<option value="" data-i18n="opt.select">Select…</option>
+<option value="3m" data-i18n="opt.opening.a">Within 3 months</option>
+<option value="3to6m" data-i18n="opt.opening.b">3–6 months</option>
+<option value="6to12m" data-i18n="opt.opening.c">6–12 months</option>
+<option value="unsure" data-i18n="opt.opening.unsure">Not sure yet</option>
+</select>
+<span class="pointer-events-none absolute right-1 bottom-3 text-black/40 material-symbols-outlined !text-base">expand_more</span>
+</div>
+</div>
+</div>
+
+<!-- 07 name -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-name">
+<span class="text-[10px] font-mono tracking-widest text-black/30">07</span>
+<span class="font-serif text-2xl" data-i18n="q.name.legend">Your name / company</span>
+</label>
+<input class="w-full bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-xl py-2 px-0 transition-colors" id="q-name" type="text" placeholder="Name or company (optional)" data-i18n-ph="ph.name" autocomplete="name"/>
+</div>
+<!-- 08 contact -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-contact">
+<span class="text-[10px] font-mono tracking-widest text-black/30">08</span>
+<span class="font-serif text-2xl" data-i18n="q.contact.legend">How can we reach you?</span>
+</label>
+<input class="w-full bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-xl py-2 px-0 transition-colors" id="q-contact" type="text" placeholder="WhatsApp, phone or email" data-i18n-ph="ph.contact" autocomplete="tel"/>
+<p class="hidden text-xs text-red-700 mt-3" data-err="contact" data-i18n="err.contact">Please leave a way to reach you.</p>
+</div>
+<!-- 09 notes -->
+<div>
+<label class="flex items-baseline gap-4 mb-4" for="q-notes">
+<span class="text-[10px] font-mono tracking-widest text-black/30">09</span>
+<span class="font-serif text-2xl" data-i18n="q.notes.legend">Anything else?</span>
+</label>
+<textarea class="w-full bg-transparent border-0 border-b border-black/20 focus:border-black focus:ring-0 text-base py-2 px-0 transition-colors resize-none" id="q-notes" rows="3" placeholder="References, brand notes or particular requirements (optional)" data-i18n-ph="ph.notes"></textarea>
+</div>
+
+<!-- submit -->
+<div class="pt-2">
+<button class="group inline-flex items-center gap-3 border border-black px-8 py-4 hover:bg-black hover:text-white transition-colors" type="submit">
+<span class="text-xs tracking-[0.25em] uppercase font-medium" data-i18n="btn.submit">Send quote request on WhatsApp</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-xs text-black/45 mt-4 leading-relaxed" data-i18n="btn.note">Opens WhatsApp with your answers pre-filled. Nothing is stored on this site.</p>
+<p class="hidden text-sm mt-4 text-black/70" id="quote-status" role="status" aria-live="polite"><span data-i18n="status.sent">WhatsApp should have opened in a new tab.</span> <a class="underline underline-offset-4 hover:text-black" id="quote-fallback" href="#" target="_blank" rel="noopener noreferrer" data-i18n="status.link">If it didn't open, tap here.</a></p>
+</div>
+</form>
+
+<!-- aside -->
+<aside class="lg:col-span-4">
+<div class="border border-black/10 p-8 lg:sticky lg:top-10">
+<p class="text-[10px] uppercase tracking-[0.3em] text-black/40" data-i18n="aside.eyebrow">What happens next</p>
+<ol class="mt-8 space-y-7">
+<li class="flex gap-4">
+<span class="font-serif italic text-black/30 text-lg leading-none pt-0.5">01</span>
+<div>
+<h3 class="text-sm font-medium" data-i18n="aside.1.t">We read your brief</h3>
+<p class="text-sm text-black/55 mt-1 leading-relaxed" data-i18n="aside.1.d">Your answers arrive on our WhatsApp, so we can see the space, scope and timing at a glance.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="font-serif italic text-black/30 text-lg leading-none pt-0.5">02</span>
+<div>
+<h3 class="text-sm font-medium" data-i18n="aside.2.t">We reply with questions or a site visit</h3>
+<p class="text-sm text-black/55 mt-1 leading-relaxed" data-i18n="aside.2.d">If anything is unclear we ask first; where useful, we arrange a site measurement.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="font-serif italic text-black/30 text-lg leading-none pt-0.5">03</span>
+<div>
+<h3 class="text-sm font-medium" data-i18n="aside.3.t">You get a direction and a budget range</h3>
+<p class="text-sm text-black/55 mt-1 leading-relaxed" data-i18n="aside.3.d">A first design direction with an indicative cost range for the works.</p>
+</div>
+</li>
+</ol>
+<div class="mt-8 pt-6 border-t border-black/10 space-y-3">
+<p class="text-xs text-black/50 leading-relaxed" data-i18n="aside.note">No obligation — this is a conversation, not a contract.</p>
+<p class="text-xs text-black/50" data-i18n="aside.chat">Prefer to chat first?</p>
+<a class="text-xs uppercase tracking-[0.2em] underline underline-offset-4 hover:text-black transition-colors" href="https://wa.me/85255451490?text=Hello%20The%20House%20of%20Owls%2C%20I%27d%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp +852 5545 1490</a>
+</div>
+</div>
+</aside>
+
+</div>
+</div>
+</section>
+</main>
+
+<footer class="border-t border-black/10 px-6 lg:px-16 py-8 lg:py-10 flex flex-col md:flex-row justify-between gap-4 text-[10px] uppercase tracking-[0.3em] text-black/40">
+<span data-i18n="foot.est">EST. MMXXVI The House of Owls</span>
+<nav class="flex gap-6">
+<a class="hover:text-black transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="hover:text-black transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="hover:text-black transition-colors" href="services.html" data-i18n="nav.services">Services</a>
+<a class="hover:text-black transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</footer>
+</div>
+
+<script>
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    var closeNav = document.getElementById('close-nav');
+    if (menuToggle && mobileNav && closeNav) {
+        menuToggle.addEventListener('click', function () { mobileNav.classList.remove('translate-x-full'); });
+        closeNav.addEventListener('click', function () { mobileNav.classList.add('translate-x-full'); });
+    }
+</script>
+
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var D = {
+    "page.title": ["Online Quote | The House of Owls", "網上報價 | The House of Owls"],
+    "nav.home": ["Home", "首頁"], "nav.portfolio": ["Portfolio", "作品集"], "nav.services": ["Services", "服務"],
+    "nav.quote": ["Quote", "網上報價"], "nav.contact": ["Inquiry", "查詢"],
+    "foot.est": ["EST. MMXXVI The House of Owls", "創於 MMXXVI The House of Owls"],
+    "hero.eyebrow": ["Online Quote", "網上報價"],
+    "hero.title": ["Chapter IX: The Quote", "第九章：報價"],
+    "hero.lead": ["Tell us about the space. We'll come back with a direction and a budget range.", "講講空間的基本資料，我們會回覆設計方向與預算範圍。"],
+    "hero.note": ["About a minute to complete. Nothing is stored on this site — the form simply prepares a WhatsApp message for you to send.", "約一分鐘完成。本站不會儲存任何資料——表格只是為你準備一段 WhatsApp 訊息。"],
+    "q.space.legend": ["What kind of space is it?", "是哪種空間？"],
+    "opt.space.retail": ["Retail shop", "零售店舖"],
+    "opt.space.fnb": ["F&B", "餐飲"],
+    "opt.space.office": ["Office", "辦公室"],
+    "opt.space.residence": ["Residence", "住宅"],
+    "opt.space.exhibition": ["Exhibition / Pop-up", "展覽・快閃"],
+    "opt.space.other": ["Other", "其他"],
+    "err.space": ["Please choose a type of space.", "請選擇空間類型。"],
+    "q.stage.legend": ["What stage is the project at?", "項目現時處於什麼階段？"],
+    "opt.stage.new": ["New opening", "新店開業"],
+    "opt.stage.reno": ["Renovation", "現有空間翻新"],
+    "opt.stage.partial": ["Partial works", "局部改造"],
+    "opt.stage.design": ["Design only", "只做設計"],
+    "opt.stage.unsure": ["Not sure yet", "未確定"],
+    "err.stage": ["Please choose a project stage.", "請選擇項目階段。"],
+    "q.area.legend": ["Approximate area", "大約面積"],
+    "ph.area": ["e.g. 1,200", "例如 1,200"],
+    "q.area.unit": ["sq ft", "平方呎"],
+    "q.location.legend": ["Where is the space?", "空間位於哪裡？"],
+    "ph.location": ["District or city, e.g. Central", "地區或城市，例如中環"],
+    "q.budget.legend": ["Budget range", "預算範圍"],
+    "opt.select": ["Select…", "請選擇…"],
+    "opt.budget.unsure": ["Not sure yet", "未確定"],
+    "opt.budget.a": ["Under HK$500k", "50 萬以下"],
+    "opt.budget.b": ["HK$500k – 1M", "50 至 100 萬"],
+    "opt.budget.c": ["HK$1M – 2M", "100 至 200 萬"],
+    "opt.budget.d": ["Above HK$2M", "200 萬以上"],
+    "q.opening.legend": ["Target opening", "預計開業時間"],
+    "opt.opening.a": ["Within 3 months", "3 個月內"],
+    "opt.opening.b": ["3–6 months", "3 至 6 個月"],
+    "opt.opening.c": ["6–12 months", "6 至 12 個月"],
+    "opt.opening.unsure": ["Not sure yet", "未確定"],
+    "q.name.legend": ["Your name / company", "稱呼／公司"],
+    "ph.name": ["Name or company (optional)", "姓名或公司（可選）"],
+    "q.contact.legend": ["How can we reach you?", "怎樣聯絡你？"],
+    "ph.contact": ["WhatsApp, phone or email", "WhatsApp、電話或電郵"],
+    "err.contact": ["Please leave a way to reach you.", "請填寫聯絡方式。"],
+    "q.notes.legend": ["Anything else?", "其他備註"],
+    "ph.notes": ["References, brand notes or particular requirements (optional)", "參考圖片、品牌資料或特別要求（可選）"],
+    "btn.submit": ["Send quote request on WhatsApp", "以 WhatsApp 提交報價需求"],
+    "btn.note": ["Opens WhatsApp with your answers pre-filled. Nothing is stored on this site.", "將開啟 WhatsApp 並預填你的資料；本站不會儲存任何內容。"],
+    "status.sent": ["WhatsApp should have opened in a new tab.", "WhatsApp 應已在新分頁開啟。"],
+    "status.link": ["If it didn't open, tap here.", "如未自動開啟，請按此。"],
+    "aside.eyebrow": ["What happens next", "之後會怎樣"],
+    "aside.1.t": ["We read your brief", "我們細閱你的資料"],
+    "aside.1.d": ["Your answers arrive on our WhatsApp, so we can see the space, scope and timing at a glance.", "你的資料會發送到我們的 WhatsApp，讓我們一眼看清空間、範圍與時間。"],
+    "aside.2.t": ["We reply with questions or a site visit", "回覆疑問或安排度尺"],
+    "aside.2.d": ["If anything is unclear we ask first; where useful, we arrange a site measurement.", "有不清楚的地方我們會先問；有需要時安排現場度尺。"],
+    "aside.3.t": ["You get a direction and a budget range", "收到方向與預算範圍"],
+    "aside.3.d": ["A first design direction with an indicative cost range for the works.", "初步設計方向，連同工程的參考預算範圍。"],
+    "aside.note": ["No obligation — this is a conversation, not a contract.", "沒有約束力——這是對話，不是合約。"],
+    "aside.chat": ["Prefer to chat first?", "想先談談？"],
+    "msg.hello": ["Hello The House of Owls,", "你好 The House of Owls，"],
+    "msg.intro": ["Online quote request:", "網上報價需求："],
+    "msg.space": ["Space", "空間類型"],
+    "msg.stage": ["Stage", "項目階段"],
+    "msg.area": ["Area", "面積"],
+    "msg.areaPrefix": ["about ", "約 "],
+    "msg.location": ["Location", "地點"],
+    "msg.budget": ["Budget", "預算範圍"],
+    "msg.opening": ["Target opening", "預計開業"],
+    "msg.name": ["Name", "稱呼"],
+    "msg.contact": ["Contact", "聯絡方式"],
+    "msg.notes": ["Notes", "備註"]
+  };
+  window.thooD = D;
+  var root = document.documentElement, btn = document.getElementById('thoo-lang');
+  if (!btn) return;
+  function apply(lang) {
+    var zh = lang === 'zh-Hant';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = D[el.getAttribute('data-i18n')]; if (!v) return;
+      el.textContent = zh ? v[1] : v[0];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+      var v = D[el.getAttribute('data-i18n-ph')]; if (!v) return;
+      el.setAttribute('placeholder', zh ? v[1] : v[0]);
+    });
+    if (D['page.title']) document.title = zh ? D['page.title'][1] : D['page.title'][0];
+    root.lang = zh ? 'zh-Hant' : 'en';
+    btn.textContent = zh ? 'EN' : '繁';
+    btn.setAttribute('aria-label', zh ? 'Switch to English' : '切換至繁體中文');
+    btn.title = zh ? 'Switch to English' : '切換至繁體中文';
+    try { localStorage.setItem('thoo-lang', zh ? 'zh' : 'en'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('thoo-lang-change'));
+  }
+  btn.addEventListener('click', function () { apply(root.lang === 'zh-Hant' ? 'en' : 'zh-Hant'); });
+  var saved = 'en';
+  try { saved = localStorage.getItem('thoo-lang') || 'en'; } catch (e) {}
+  if (saved === 'zh') apply('zh-Hant');
+})();
+</script>
+
+<!-- Quote form: builds a structured WhatsApp message (nothing is sent or stored by the site) -->
+<script>
+(function () {
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  var statusEl = document.getElementById('quote-status');
+  var fallback = document.getElementById('quote-fallback');
+  var errSpace = form.querySelector('[data-err="space"]');
+  var errStage = form.querySelector('[data-err="stage"]');
+  var errContact = form.querySelector('[data-err="contact"]');
+
+  function q(sel) { var e = document.querySelector(sel); return e ? String(e.value || '').trim() : ''; }
+  function chosen(name) {
+    var c = document.querySelector('input[name="' + name + '"]:checked');
+    if (!c) return '';
+    var lab = c.closest('label').querySelector('[data-i18n]');
+    return lab ? lab.textContent.trim() : c.value;
+  }
+  function selText(id) {
+    var s = document.getElementById(id);
+    if (!s || s.selectedIndex < 0) return '';
+    var o = s.options[s.selectedIndex];
+    return o.value ? o.textContent.trim() : '';
+  }
+  function isZh() { return document.documentElement.lang === 'zh-Hant'; }
+  function L(k) { var v = (window.thooD || {})[k]; return v ? (isZh() ? v[1] : v[0]) : k; }
+  function sep() { return isZh() ? '：' : ': '; }
+
+  function buildMessage() {
+    var lines = [L('msg.hello'), L('msg.intro'), ''];
+    function add(k, v) { if (v) lines.push(L(k) + sep() + v); }
+    add('msg.space', chosen('space'));
+    add('msg.stage', chosen('stage'));
+    var area = q('#q-area');
+    var unitEl = document.querySelector('[data-i18n="q.area.unit"]');
+    if (area) add('msg.area', L('msg.areaPrefix') + area + ' ' + (unitEl ? unitEl.textContent.trim() : ''));
+    add('msg.location', q('#q-location'));
+    add('msg.budget', selText('q-budget'));
+    add('msg.opening', selText('q-opening'));
+    add('msg.name', q('#q-name'));
+    add('msg.contact', q('#q-contact'));
+    add('msg.notes', q('#q-notes'));
+    return lines.join('\n');
+  }
+
+  function validate() {
+    var ok = true;
+    if (!chosen('space')) { errSpace.classList.remove('hidden'); ok = false; } else errSpace.classList.add('hidden');
+    if (!chosen('stage')) { errStage.classList.remove('hidden'); ok = false; } else errStage.classList.add('hidden');
+    if (!q('#q-contact')) { errContact.classList.remove('hidden'); ok = false; } else errContact.classList.add('hidden');
+    return ok;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!validate()) {
+      var firstErr = form.querySelector('.text-red-700:not(.hidden)');
+      if (firstErr && firstErr.scrollIntoView) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var url = 'https://wa.me/85255451490?text=' + encodeURIComponent(buildMessage());
+    window.open(url, '_blank', 'noopener');
+    fallback.href = url;
+    statusEl.classList.remove('hidden');
+    if (statusEl.scrollIntoView) statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  form.addEventListener('change', function (ev) {
+    var n = ev.target && ev.target.name;
+    if (n === 'space' && chosen('space')) errSpace.classList.add('hidden');
+    if (n === 'stage' && chosen('stage')) errStage.classList.add('hidden');
+    if (ev.target && ev.target.id === 'q-contact' && q('#q-contact')) errContact.classList.add('hidden');
+  });
+})();
+</script>
+
+<!-- WhatsApp chat button (self-contained; number is in the href) -->
+<style>
+.thoo-wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;height:54px;padding:0 15px;border-radius:9999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.12);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,box-shadow .25s ease}
+.thoo-wa:hover,.thoo-wa:focus-visible{background:#1EBE5A;box-shadow:0 14px 30px rgba(0,0,0,.26),0 2px 6px rgba(0,0,0,.14)}
+.thoo-wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.thoo-wa-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}
+.thoo-wa-label{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin-left .35s cubic-bezier(.2,.8,.2,1)}
+.thoo-wa:hover .thoo-wa-label,.thoo-wa:focus-visible .thoo-wa-label{max-width:92px;opacity:1;margin-left:8px}
+@media (max-width:640px){.thoo-wa{right:16px;bottom:16px;height:50px;width:50px;padding:0;justify-content:center}.thoo-wa-label{display:none}}
+@media print{.thoo-wa{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-wa{transition:none}}
+</style>
+<a class="thoo-wa" href="https://wa.me/85255451490?text=Hello%20The%20House%20of%20Owls%2C%20I%27d%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with The House of Owls on WhatsApp: +852 5545 1490" title="WhatsApp +852 5545 1490">
+<span class="thoo-wa-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="thoo-wa-label">WhatsApp</span>
+</a>
+</body></html>

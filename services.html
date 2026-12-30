@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | The House of Owls</title>
+<meta name="description" content="Interior design, fit-out and project management for retail, F&amp;B, workplace and residential spaces in Hong Kong — The House of Owls."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@300;400;500;600&amp;family=La+Belle+Aurore&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#000000", "page-bg": "#F9F9F7" },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "logo": ["Outfit", "sans-serif"],
+                        "handwritten": ["La Belle Aurore", "cursive"]
+                    },
+                    borderRadius: { "DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { background-color: #F9F9F7; }
+        summary::-webkit-details-marker { display: none; }
+        summary { list-style: none; cursor: pointer; }
+        details[open] .faq-plus { transform: rotate(45deg); }
+    </style>
+</head>
+<body class="font-display text-black antialiased">
+<div class="relative min-h-screen flex flex-col">
+
+<button id="menu-toggle" class="lg:hidden fixed top-4 right-4 z-50 p-2" aria-label="Open menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<header class="flex items-center justify-between px-4 lg:px-16 py-6 lg:py-10">
+<a href="index.html" class="font-serif text-xl tracking-tight text-black">The House of Owls</a>
+<nav id="mobile-nav" class="fixed inset-0 bg-[#F9F9F7] z-40 flex flex-col items-center justify-center gap-8 transform translate-x-full lg:translate-x-0 lg:static lg:flex-row lg:gap-10 lg:bg-transparent transition-transform duration-300">
+<button id="close-nav" class="lg:hidden absolute top-4 right-4 p-2" aria-label="Close menu">
+<span class="material-symbols-outlined">close</span>
+</button>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="text-black hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="services.html" data-i18n="nav.services">Services</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="quote.html" data-i18n="nav.quote">Quote</a>
+<a class="text-black/60 hover:text-black text-[10px] font-medium uppercase tracking-[0.3em] transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</header>
+
+<main class="flex-1">
+<!-- Hero -->
+<section class="px-6 lg:px-16 pt-8 pb-16 lg:pt-16 lg:pb-24 max-w-6xl mx-auto w-full">
+<p class="text-[10px] uppercase tracking-[0.4em] text-black/40" data-i18n="hero.eyebrow">What We Do</p>
+<h1 class="font-serif italic font-light text-5xl md:text-6xl leading-tight mt-6" data-i18n="hero.title">Chapter VIII: The Atelier</h1>
+<p class="font-serif text-2xl md:text-3xl leading-snug text-black/80 mt-8 max-w-3xl" data-i18n="hero.lead">Design and build, under one roof.</p>
+<p class="text-base leading-relaxed text-black/60 mt-5 max-w-2xl" data-i18n="hero.body">The House of Owls is a Hong Kong interior design and fit-out studio for commercial and private spaces — from the first sketch to the day the doors open.</p>
+</section>
+
+<!-- 01 What we do -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24">
+<div class="flex items-baseline gap-6 mb-12 lg:mb-16">
+<span class="font-serif italic text-black/30 text-xl">01</span>
+<h2 class="font-serif text-3xl md:text-4xl" data-i18n="s1.title">What we do</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14">
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">01</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.1.t">Interior Design &amp; Space Planning</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.1.d">Layouts, flow and zoning resolved around how your space is actually used.</p>
+</div>
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">02</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.2.t">Fit-out &amp; Project Management</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.2.d">One team coordinating trades, materials and programme from start to handover.</p>
+</div>
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">03</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.3.t">Brand &amp; Retail Environment</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.3.d">Brand identity carried through façade, display, lighting and customer touchpoints.</p>
+</div>
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">04</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.4.t">Custom Furniture &amp; Materials</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.4.d">Bespoke joinery, finishes and a material palette chosen for daily wear.</p>
+</div>
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">05</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.5.t">Lighting &amp; Acoustics</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.5.d">Layered lighting and acoustic zoning that shape mood and comfort.</p>
+</div>
+<div>
+<span class="text-[10px] font-mono tracking-widest text-black/30">06</span>
+<h3 class="font-serif italic text-2xl mt-3" data-i18n="srv.6.t">Drawings &amp; Handover Support</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="srv.6.d">Drawings, submissions and handover records kept in order.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 02 Spaces -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24">
+<div class="flex items-baseline gap-6 mb-12 lg:mb-16">
+<span class="font-serif italic text-black/30 text-xl">02</span>
+<h2 class="font-serif text-3xl md:text-4xl" data-i18n="s2.title">Spaces we work on</h2>
+</div>
+<div class="border-t border-black/10">
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">01</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.1.n">Retail</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.1.d">Street shops, mall units, flagship stores and pop-ups.</p>
+</div>
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">02</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.2.n">F&amp;B</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.2.d">Restaurants, cafés, bars and bakeries.</p>
+</div>
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">03</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.3.n">Workplace</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.3.d">Offices, studios and headquarters.</p>
+</div>
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">04</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.4.n">Residence</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.4.d">Apartments, houses and show flats.</p>
+</div>
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">05</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.5.n">Exhibition &amp; Events</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.5.d">Booths, galleries and temporary installations.</p>
+</div>
+<div class="border-b border-black/10 py-7 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+<span class="md:col-span-1 text-[10px] font-mono tracking-widest text-black/30">06</span>
+<h3 class="md:col-span-4 font-serif italic text-2xl" data-i18n="sp.6.n">Hospitality</h3>
+<p class="md:col-span-7 text-sm leading-relaxed text-black/60" data-i18n="sp.6.d">Hotel public areas, lounges and clubs.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 03 Process -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24">
+<div class="flex items-baseline gap-6 mb-12 lg:mb-16">
+<span class="font-serif italic text-black/30 text-xl">03</span>
+<h2 class="font-serif text-3xl md:text-4xl" data-i18n="s3.title">How we work</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12">
+<div>
+<span class="font-serif italic text-4xl text-black/20">01</span>
+<h3 class="font-serif italic text-xl mt-4" data-i18n="p.1.t">First conversation</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="p.1.d">Tell us about the space, the brand and the timeline. We reply with first thoughts on feasibility and budget direction.</p>
+</div>
+<div>
+<span class="font-serif italic text-4xl text-black/20">02</span>
+<h3 class="font-serif italic text-xl mt-4" data-i18n="p.2.t">Site visit &amp; measurement</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="p.2.d">We measure the site, review existing services and constraints, and agree the design direction.</p>
+</div>
+<div>
+<span class="font-serif italic text-4xl text-black/20">03</span>
+<h3 class="font-serif italic text-xl mt-4" data-i18n="p.3.t">Design &amp; drawings</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="p.3.d">Layouts, mood and materials, refined together until the design is right.</p>
+</div>
+<div>
+<span class="font-serif italic text-4xl text-black/20">04</span>
+<h3 class="font-serif italic text-xl mt-4" data-i18n="p.4.t">Quotation &amp; programme</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="p.4.d">A clear scope of works, itemised costs and a build programme.</p>
+</div>
+<div>
+<span class="font-serif italic text-4xl text-black/20">05</span>
+<h3 class="font-serif italic text-xl mt-4" data-i18n="p.5.t">Build &amp; handover</h3>
+<p class="text-sm leading-relaxed text-black/60 mt-3" data-i18n="p.5.d">On-site coordination, quality checks and a walkthrough before handover.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 04 FAQ -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-16 lg:py-24">
+<div class="flex items-baseline gap-6 mb-10 lg:mb-14">
+<span class="font-serif italic text-black/30 text-xl">04</span>
+<h2 class="font-serif text-3xl md:text-4xl" data-i18n="s4.title">Frequently asked</h2>
+</div>
+<div class="max-w-3xl border-t border-black/10">
+<details class="group border-b border-black/10 py-6">
+<summary class="flex items-center justify-between gap-6">
+<span class="font-serif italic text-xl" data-i18n="faq.1.q">Do you take on design-only projects?</span>
+<span class="material-symbols-outlined faq-plus text-black/40 transition-transform duration-300">add</span>
+</summary>
+<p class="text-sm leading-relaxed text-black/60 mt-4 pr-10" data-i18n="faq.1.a">Yes. We can deliver drawings and material specifications for your own contractor, or handle the whole design-and-build.</p>
+</details>
+<details class="group border-b border-black/10 py-6">
+<summary class="flex items-center justify-between gap-6">
+<span class="font-serif italic text-xl" data-i18n="faq.2.q">Do you work outside Hong Kong?</span>
+<span class="material-symbols-outlined faq-plus text-black/40 transition-transform duration-300">add</span>
+</summary>
+<p class="text-sm leading-relaxed text-black/60 mt-4 pr-10" data-i18n="faq.2.a">Our portfolio includes projects in Shenzhen, Beijing and Malaysia; each enquiry is scoped individually.</p>
+</details>
+<details class="group border-b border-black/10 py-6">
+<summary class="flex items-center justify-between gap-6">
+<span class="font-serif italic text-xl" data-i18n="faq.3.q">How do I get a budget figure?</span>
+<span class="material-symbols-outlined faq-plus text-black/40 transition-transform duration-300">add</span>
+</summary>
+<p class="text-sm leading-relaxed text-black/60 mt-4 pr-10" data-i18n="faq.3.a">Send the online quote form with the basics — we'll reply with a budget range based on area, type and scope.</p>
+</details>
+<details class="group border-b border-black/10 py-6">
+<summary class="flex items-center justify-between gap-6">
+<span class="font-serif italic text-xl" data-i18n="faq.4.q">Can feng shui be part of the design?</span>
+<span class="material-symbols-outlined faq-plus text-black/40 transition-transform duration-300">add</span>
+</summary>
+<p class="text-sm leading-relaxed text-black/60 mt-4 pr-10" data-i18n="faq.4.a">On request, basic feng shui principles can be woven in through our sister practice Oriento.</p>
+</details>
+<details class="group border-b border-black/10 py-6">
+<summary class="flex items-center justify-between gap-6">
+<span class="font-serif italic text-xl" data-i18n="faq.5.q">How long does a project take?</span>
+<span class="material-symbols-outlined faq-plus text-black/40 transition-transform duration-300">add</span>
+</summary>
+<p class="text-sm leading-relaxed text-black/60 mt-4 pr-10" data-i18n="faq.5.a">It depends on scale and approvals; a programme is set out at quotation stage.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="border-t border-black/10">
+<div class="max-w-6xl mx-auto px-6 lg:px-16 py-20 lg:py-28 flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+<div>
+<h2 class="font-serif italic text-4xl md:text-5xl leading-tight" data-i18n="cta.title">Ready to talk about your space?</h2>
+<p class="text-black/60 mt-4 max-w-xl leading-relaxed" data-i18n="cta.body">Tell us the basics and we'll come back with a direction and a budget range.</p>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<a href="quote.html" class="inline-flex items-center gap-3 border border-black px-8 py-4 hover:bg-black hover:text-white transition-colors">
+<span class="text-xs tracking-[0.25em] uppercase font-medium" data-i18n="cta.quote">Online Quote</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<a href="https://wa.me/85255451490?text=Hello%20The%20House%20of%20Owls%2C%20I%27d%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.3em] text-black/50 hover:text-black transition-colors">WhatsApp</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="border-t border-black/10 px-6 lg:px-16 py-8 lg:py-10 flex flex-col md:flex-row justify-between gap-4 text-[10px] uppercase tracking-[0.3em] text-black/40">
+<span data-i18n="foot.est">EST. MMXXVI The House of Owls</span>
+<nav class="flex gap-6">
+<a class="hover:text-black transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+<a class="hover:text-black transition-colors" href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+<a class="hover:text-black transition-colors" href="quote.html" data-i18n="nav.quote">Quote</a>
+<a class="hover:text-black transition-colors" href="contact.html" data-i18n="nav.contact">Inquiry</a>
+</nav>
+</footer>
+</div>
+
+<script>
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    var closeNav = document.getElementById('close-nav');
+    if (menuToggle && mobileNav && closeNav) {
+        menuToggle.addEventListener('click', function () { mobileNav.classList.remove('translate-x-full'); });
+        closeNav.addEventListener('click', function () { mobileNav.classList.add('translate-x-full'); });
+    }
+</script>
+
+<!-- Language toggle: EN / 繁體中文 (self-contained) -->
+<style>
+html[lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+html[lang="zh-Hant"] .font-serif{font-family:"Noto Serif TC","Songti TC","STSong","SimSun",serif}
+html[lang="zh-Hant"] .font-handwritten{font-family:"Kaiti TC","Kaiti SC","KaiTi","BiauKai","Noto Serif TC",serif;letter-spacing:.02em}
+html[lang="zh-Hant"] .font-logo{font-family:Outfit,"PingFang TC","Microsoft JhengHei",sans-serif}
+.thoo-lang{position:fixed;right:20px;bottom:86px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 14px;border-radius:9999px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 18px rgba(0,0,0,.10);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
+.thoo-lang:hover{background:#111;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.thoo-lang:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (max-width:640px){.thoo-lang{right:16px;bottom:78px;min-width:50px;height:38px;padding:0 12px;font-size:11px}}
+@media print{.thoo-lang{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-lang{transition:none}}
+</style>
+<button type="button" class="thoo-lang" id="thoo-lang" aria-label="切換至繁體中文" title="切換至繁體中文">繁</button>
+<script>
+(function () {
+  var D = {
+    "page.title": ["Services | The House of Owls", "服務 | The House of Owls"],
+    "nav.home": ["Home", "首頁"], "nav.portfolio": ["Portfolio", "作品集"], "nav.services": ["Services", "服務"],
+    "nav.quote": ["Quote", "網上報價"], "nav.contact": ["Inquiry", "查詢"],
+    "foot.est": ["EST. MMXXVI The House of Owls", "創於 MMXXVI The House of Owls"],
+    "hero.eyebrow": ["What We Do", "服務範疇"],
+    "hero.title": ["Chapter VIII: The Atelier", "第八章：工作室"],
+    "hero.lead": ["Design and build, under one roof.", "設計與工程，同一屋簷下。"],
+    "hero.body": ["The House of Owls is a Hong Kong interior design and fit-out studio for commercial and private spaces — from the first sketch to the day the doors open.", "The House of Owls 是一間香港室內設計及裝修工作室，專注商業與私人空間——由第一張草圖，到正式開門營業的一天。"],
+    "s1.title": ["What we do", "我們做什麼"],
+    "srv.1.t": ["Interior Design & Space Planning", "室內設計與空間規劃"],
+    "srv.1.d": ["Layouts, flow and zoning resolved around how your space is actually used.", "以空間的實際使用方式為本，規劃佈局、動線與分區。"],
+    "srv.2.t": ["Fit-out & Project Management", "裝修工程與項目管理"],
+    "srv.2.d": ["One team coordinating trades, materials and programme from start to handover.", "同一團隊統籌工種、物料與進度，由開工到交付。"],
+    "srv.3.t": ["Brand & Retail Environment", "品牌空間與陳列"],
+    "srv.3.d": ["Brand identity carried through façade, display, lighting and customer touchpoints.", "把品牌個性延伸到門面、陳列、燈光與顧客接觸點。"],
+    "srv.4.t": ["Custom Furniture & Materials", "訂製傢俬與物料選配"],
+    "srv.4.d": ["Bespoke joinery, finishes and a material palette chosen for daily wear.", "訂製木器、飾面，以及經得起日常使用的物料組合。"],
+    "srv.5.t": ["Lighting & Acoustics", "燈光與聲學"],
+    "srv.5.d": ["Layered lighting and acoustic zoning that shape mood and comfort.", "以燈光層次與聲學分區，塑造氣氛與舒適度。"],
+    "srv.6.t": ["Drawings & Handover Support", "圖則與交付支援"],
+    "srv.6.d": ["Drawings, submissions and handover records kept in order.", "圖則、申請文件與交付紀錄，井然有序。"],
+    "s2.title": ["Spaces we work on", "我們服務的空間"],
+    "sp.1.n": ["Retail", "零售店舖"], "sp.1.d": ["Street shops, mall units, flagship stores and pop-ups.", "街舖、商場店、旗艦店與快閃店。"],
+    "sp.2.n": ["F&B", "餐飲"], "sp.2.d": ["Restaurants, cafés, bars and bakeries.", "餐廳、咖啡店、酒吧與烘焙店。"],
+    "sp.3.n": ["Workplace", "辦公"], "sp.3.d": ["Offices, studios and headquarters.", "辦公室、工作室與企業總部。"],
+    "sp.4.n": ["Residence", "住宅"], "sp.4.d": ["Apartments, houses and show flats.", "公寓、獨立屋與示範單位。"],
+    "sp.5.n": ["Exhibition & Events", "展覽與活動"], "sp.5.d": ["Booths, galleries and temporary installations.", "展位、展廳與臨時裝置。"],
+    "sp.6.n": ["Hospitality", "酒店與會所"], "sp.6.d": ["Hotel public areas, lounges and clubs.", "酒店公共空間、酒廊與會所。"],
+    "s3.title": ["How we work", "合作流程"],
+    "p.1.t": ["First conversation", "初步對話"],
+    "p.1.d": ["Tell us about the space, the brand and the timeline. We reply with first thoughts on feasibility and budget direction.", "告訴我們空間、品牌與時間表；我們會先回覆可行性與預算方向的初步想法。"],
+    "p.2.t": ["Site visit & measurement", "現場度尺"],
+    "p.2.d": ["We measure the site, review existing services and constraints, and agree the design direction.", "到現場度尺、檢視現有設施與限制，並確認設計方向。"],
+    "p.3.t": ["Design & drawings", "設計與圖則"],
+    "p.3.d": ["Layouts, mood and materials, refined together until the design is right.", "佈局、氣氛與物料，與你一起深化至定稿。"],
+    "p.4.t": ["Quotation & programme", "報價與工期"],
+    "p.4.d": ["A clear scope of works, itemised costs and a build programme.", "清晰的工程範圍、分項費用與施工時間表。"],
+    "p.5.t": ["Build & handover", "施工與交付"],
+    "p.5.d": ["On-site coordination, quality checks and a walkthrough before handover.", "現場協調、質量檢查，交付前逐項驗收。"],
+    "s4.title": ["Frequently asked", "常見問題"],
+    "faq.1.q": ["Do you take on design-only projects?", "會否只接設計項目？"],
+    "faq.1.a": ["Yes. We can deliver drawings and material specifications for your own contractor, or handle the whole design-and-build.", "會。可以只交付圖則與物料規格，由你自己的師傅施工；亦可由我們統籌設計與工程。"],
+    "faq.2.q": ["Do you work outside Hong Kong?", "是否接香港以外項目？"],
+    "faq.2.a": ["Our portfolio includes projects in Shenzhen, Beijing and Malaysia; each enquiry is scoped individually.", "作品包括深圳、北京與馬來西亞項目，每個查詢會獨立評估。"],
+    "faq.3.q": ["How do I get a budget figure?", "怎樣取得預算數字？"],
+    "faq.3.a": ["Send the online quote form with the basics — we'll reply with a budget range based on area, type and scope.", "填寫網上報價表的基本資料，我們會按面積、類型與範圍回覆預算範圍。"],
+    "faq.4.q": ["Can feng shui be part of the design?", "設計可以加入風水嗎？"],
+    "faq.4.a": ["On request, basic feng shui principles can be woven in through our sister practice Oriento.", "可以按需要，透過我們的姊妹團隊 Oriento 將基礎風水原則融入設計。"],
+    "faq.5.q": ["How long does a project take?", "項目需時多久？"],
+    "faq.5.a": ["It depends on scale and approvals; a programme is set out at quotation stage.", "視規模與審批而定，我們會在報價階段列出時間表。"],
+    "cta.title": ["Ready to talk about your space?", "準備好講講你的空間？"],
+    "cta.body": ["Tell us the basics and we'll come back with a direction and a budget range.", "講講基本資料，我們會回覆設計方向與預算範圍。"],
+    "cta.quote": ["Online Quote", "網上報價"]
+  };
+  window.thooD = D;
+  var root = document.documentElement, btn = document.getElementById('thoo-lang');
+  if (!btn) return;
+  function apply(lang) {
+    var zh = lang === 'zh-Hant';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = D[el.getAttribute('data-i18n')]; if (!v) return;
+      el.textContent = zh ? v[1] : v[0];
+    });
+    if (D['page.title']) document.title = zh ? D['page.title'][1] : D['page.title'][0];
+    root.lang = zh ? 'zh-Hant' : 'en';
+    btn.textContent = zh ? 'EN' : '繁';
+    btn.setAttribute('aria-label', zh ? 'Switch to English' : '切換至繁體中文');
+    btn.title = zh ? 'Switch to English' : '切換至繁體中文';
+    try { localStorage.setItem('thoo-lang', zh ? 'zh' : 'en'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('thoo-lang-change'));
+  }
+  btn.addEventListener('click', function () { apply(root.lang === 'zh-Hant' ? 'en' : 'zh-Hant'); });
+  var saved = 'en';
+  try { saved = localStorage.getItem('thoo-lang') || 'en'; } catch (e) {}
+  if (saved === 'zh') apply('zh-Hant');
+})();
+</script>
+
+<!-- WhatsApp chat button (self-contained; number is in the href) -->
+<style>
+.thoo-wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;height:54px;padding:0 15px;border-radius:9999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.12);font-family:Manrope,Outfit,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .25s ease,box-shadow .25s ease}
+.thoo-wa:hover,.thoo-wa:focus-visible{background:#1EBE5A;box-shadow:0 14px 30px rgba(0,0,0,.26),0 2px 6px rgba(0,0,0,.14)}
+.thoo-wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.thoo-wa-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}
+.thoo-wa-label{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin-left .35s cubic-bezier(.2,.8,.2,1)}
+.thoo-wa:hover .thoo-wa-label,.thoo-wa:focus-visible .thoo-wa-label{max-width:92px;opacity:1;margin-left:8px}
+@media (max-width:640px){.thoo-wa{right:16px;bottom:16px;height:50px;width:50px;padding:0;justify-content:center}.thoo-wa-label{display:none}}
+@media print{.thoo-wa{display:none}}
+@media (prefers-reduced-motion:reduce){.thoo-wa{transition:none}}
+</style>
+<a class="thoo-wa" href="https://wa.me/85255451490?text=Hello%20The%20House%20of%20Owls%2C%20I%27d%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with The House of Owls on WhatsApp: +852 5545 1490" title="WhatsApp +852 5545 1490">
+<span class="thoo-wa-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="thoo-wa-label">WhatsApp</span>
+</a>
+</body></html>
